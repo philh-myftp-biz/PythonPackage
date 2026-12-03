@@ -8,6 +8,7 @@ __all__ = [
     "List",
     "Dict",
     "Weights",
+    "SliceGetter",
     "is_json",
 ]
 
@@ -16,6 +17,7 @@ from json import load, loads, dump, dumps
 from .List import List
 from .Dict import Dict
 from .weights import Weights
+from .getter import SliceGetter
 
 def is_json(value:str) -> bool:
     """Check if a string contains valid json data"""
