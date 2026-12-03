@@ -6,6 +6,8 @@ if not environ.get('STUBGEN'):
     from . import contains, hex
     from .regex import Pattern
     from .uio import UnconsumingIO
+    from ..json.getter import SliceGetter # TODO: Deprecated
+    to_slice = SliceGetter.from_string
 
 __all__ = [
     "like",
@@ -147,57 +149,4 @@ def abbr(
 
     else:
         return string[:num] + end
-
-@cache
-def to_slice(string: str) -> list[slice]:
-    """
-    Parse a string into a list of slices or integers
-
-    EXAMPLES:
-    ```
-    '.'    : [slice(0, None)]
-    '7'    : [slice(7, 8)]
-    '..3'  : [slice(0, 4)]
-    '5..'  : [slice(5, None)]
-    '3..5' : [slice(3, 6)]
-    '1,3'  : [slice(1, 2), slice(3, 4)]
-    ```
-    """
-    from itertools import chain
-    from ..num import is_int
-
-    if string == '.':
-        return [slice(0, None)]
-
-    elif is_int(string):
-        return [slice(
-            int(string),
-            int(string) + 1
-        )]
-
-    elif ',' in string:
-        slices: list[list[slice]] = [to_slice(p) for p in string.split(',')]
-        return list(chain(*slices))
-
-    elif string.startswith('..'):
-        return [slice(
-            0,
-            int(string[2:]) + 1
-        )]
-
-    elif string.endswith('..'):
-        return [slice(
-            int(string[:-2]),
-            None
-        )]
-
-    elif '..' in string:
-        parts = string.split('..')
-        return [slice(
-            int(parts[0]),
-            int(parts[1]) + 1
-        )]
-
-    else:
-        return []
 
