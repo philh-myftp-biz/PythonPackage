@@ -149,66 +149,55 @@ def abbr(
         return string[:num] + end
 
 @cache
-def to_slice(string:str) -> None | list[slice|int]:
+def to_slice(string: str) -> list[slice]:
     """
     Parse a string into a list of slices or integers
 
     EXAMPLES:
     ```
-    '.'    : [:]
-    '7'    : 7
-    '..3'  : [:4]
-    '5..'  : [5:]
-    '3..5' : [3:6]
-    '1,3'  : 1, 3
+    '.'    : [slice(0, None)]
+    '7'    : [slice(7, 8)]
+    '..3'  : [slice(0, 4)]
+    '5..'  : [slice(5, None)]
+    '3..5' : [slice(3, 6)]
+    '1,3'  : [slice(1, 2), slice(3, 4)]
     ```
     """
+    from itertools import chain
     from ..num import is_int
 
     if string == '.':
-
         return [slice(0, None)]
 
     elif is_int(string):
+        return [slice(
+            int(string),
+            int(string) + 1
+        )]
 
-        return [int(string)]
-    
     elif ',' in string:
-
-        slices = []
-
-        for part in string.split(','):
-
-            _slice: list = to_slice(part)
-
-            if _slice:
-                slices += _slice
-            else:
-                return
-        
-        return slices
+        slices: list[list[slice]] = [to_slice(p) for p in string.split(',')]
+        return list(chain(*slices))
 
     elif string.startswith('..'):
-
         return [slice(
-            0, 
-            int(string[2:])+1
+            0,
+            int(string[2:]) + 1
         )]
-    
-    elif string.endswith('..'):
 
+    elif string.endswith('..'):
         return [slice(
             int(string[:-2]),
-            None 
+            None
         )]
 
     elif '..' in string:
-    
         parts = string.split('..')
-
         return [slice(
             int(parts[0]),
-            int(parts[1])+1
+            int(parts[1]) + 1
         )]
 
+    else:
+        return []
 
