@@ -13,7 +13,6 @@
 #include <optional>
 #include <pybind11/stl.h>
 
-#include <HardView/Headers/SMART/SMART.hpp>
 #include <magic_enum/magic_enum_all.hpp>
 #include <subprocess.hpp>
 #include <json.hpp>
@@ -22,6 +21,10 @@
 #include <remap.h>
 
 #include <pc/_hw/device.h>
+
+#ifdef WINDOWS
+    #include <HardView/Headers/SMART/SMART.hpp>
+#endif
 
 struct HardDrive : public Device {
 
@@ -215,13 +218,15 @@ struct HardDrive : public Device {
     virtual optional<float> GetTemperature() const override {
         if (!GetConnected()) return nullopt;
 
-        smart_reader::SmartReader reader(Index());
-        if (!reader.IsValid())
-            return nullopt;
+        #ifdef WINDOWS
+            smart_reader::SmartReader reader(Index());
+            if (!reader.IsValid())
+                return nullopt;
 
-        int temp = reader.GetTemperature();
-        if (temp > 0)
-            return static_cast<float>(temp);
+            int temp = reader.GetTemperature();
+            if (temp > 0)
+                return static_cast<float>(temp);
+        #endif
 
         return nullopt;
     }
