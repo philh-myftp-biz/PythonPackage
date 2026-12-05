@@ -1,5 +1,5 @@
 [build-system]
-requires = [ "advsetuptools @ git+https://github.com/MineFartS/advsetuptools@a77ded6",]
+requires = [ "advsetuptools @ git+https://github.com/MineFartS/advsetuptools@0717e2c",]
 build-backend = "setuptools.build_meta"
 
 [project]

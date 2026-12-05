@@ -1,26 +1,16 @@
-from advsetuptools import cpp_ext, setup, update_submodule, include_dirs
+from advsetuptools import (
+    cpp_lib, cpp_libs,
+    update_submodule,
+    cpp_ext,
+    setup,
+)
 
 update_submodule('headers', force=True, remote=True)
 
-include_dirs.append('headers')
+cpp_libs += cpp_lib("headers/hook.py"),
 
 setup(
-
-    cpp_ext(
-        "philh_myftp_biz/pc/hardware.cpp",
-        platforms = ['win32'],
-    ),
-
-    cpp_ext(
-        "philh_myftp_biz/pc/hardware.cpp",
-        platforms = ['linux', 'darwin'],
-        extra_objects = [
-            "headers/hwinfo/*.a",
-            "headers/pciutils/*.a",
-        ],
-        extra_link_args = ["-lz", "-lresolv"],
-    ),
-
+    cpp_ext("philh_myftp_biz/pc/hardware.cpp"),
     cpp_ext("philh_myftp_biz/num.cpp"),
     cpp_ext("philh_myftp_biz/web/_web.cpp"),
     cpp_ext("philh_myftp_biz/time/_time.cpp"),
@@ -28,6 +18,5 @@ setup(
     cpp_ext("philh_myftp_biz/text/hex.cpp"),
     cpp_ext("philh_myftp_biz/text/contains.cpp"),
     cpp_ext("philh_myftp_biz/pc/_pc.cpp"),
-
 )
 
