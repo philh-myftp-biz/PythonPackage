@@ -20,7 +20,7 @@
 #include <stru.h>
 #include <remap.h>
 
-#include <pc/_hw/device.h>
+#include <pc/hardware/device.h>
 
 #ifdef WINDOWS
     #include <HardView/Headers/SMART/SMART.hpp>

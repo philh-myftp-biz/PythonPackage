@@ -5,7 +5,7 @@
 #include "pc/_pc/Path.hpp"
 #include "pc/_pc/loc.hpp"
 
-PYBIND11_MODULE(_pc, m) {
+PYBIND11_MODULE(lib, m) {
 
     py::class_<PathTypeHint> _path_hint(m, "Path", py::module_local());
     _path_hint.attr("__module__") = py::cast(".Path");

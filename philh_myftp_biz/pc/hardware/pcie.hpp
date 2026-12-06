@@ -13,7 +13,7 @@
 #include <hwinfo/hwinfo.h>
 #include <remap.h>
 
-#include <pc/_hw/device.h>
+#include <pc/hardware/device.h>
 
 struct PCIeCard : public Device {
 

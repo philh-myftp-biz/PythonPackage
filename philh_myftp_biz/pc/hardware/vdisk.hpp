@@ -7,7 +7,7 @@
 #include <json.hpp>
 #include <remap.h>
 
-#include <pc/_hw/device.h>
+#include <pc/hardware/device.h>
 
 struct VirtualDisk : public Device {
 

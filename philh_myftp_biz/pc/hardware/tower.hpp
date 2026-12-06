@@ -4,8 +4,8 @@
 #include <vector>
 #include <algorithm>
 
-#include <pc/_hw/device.h>
-#include <pc/_hw/hdd.hpp>
+#include <pc/hardware/device.h>
+#include <pc/hardware/hdd.hpp>
 
 #include "remap.h"
 

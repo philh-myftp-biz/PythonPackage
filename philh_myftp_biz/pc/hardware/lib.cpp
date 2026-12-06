@@ -4,13 +4,13 @@
 #include <string>
 #include <remap.h>
 
-#include <pc/_hw/device.h>
-#include <pc/_hw/hdd.hpp>
-#include <pc/_hw/pcie.hpp>
-#include <pc/_hw/vdisk.hpp>
-#include <pc/_hw/tower.hpp>
+#include <pc/hardware/device.h>
+#include <pc/hardware/hdd.hpp>
+#include <pc/hardware/pcie.hpp>
+#include <pc/hardware/vdisk.hpp>
+#include <pc/hardware/tower.hpp>
 
-PYBIND11_MODULE(hardware, m) {
+PYBIND11_MODULE(lib, m) {
 
     pyobj cached_property = import("functools").attr("cached_property");
 
