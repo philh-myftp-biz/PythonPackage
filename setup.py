@@ -1,22 +1,22 @@
 from advsetuptools import (
-    cpp_lib, cpp_libs,
     update_submodule,
+    cpp_lib,
     cpp_ext,
     setup,
 )
 
 update_submodule('headers', force=True)
 
-cpp_libs += cpp_lib("headers/hook.py"),
+headers = cpp_lib("headers/hook.py")
 
 setup(
-    cpp_ext("philh_myftp_biz/pc/hardware.cpp"),
-    cpp_ext("philh_myftp_biz/num.cpp"),
-    cpp_ext("philh_myftp_biz/web/_web.cpp"),
-    cpp_ext("philh_myftp_biz/time/_time.cpp"),
-    cpp_ext("philh_myftp_biz/text/uio.cpp"),
-    cpp_ext("philh_myftp_biz/text/hex.cpp"),
-    cpp_ext("philh_myftp_biz/text/contains.cpp"),
-    cpp_ext("philh_myftp_biz/pc/_pc.cpp"),
+    cpp_ext("philh_myftp_biz/pc/hardware.cpp", headers),
+    cpp_ext("philh_myftp_biz/num.cpp", headers),
+    cpp_ext("philh_myftp_biz/web/_web.cpp", headers),
+    cpp_ext("philh_myftp_biz/time/_time.cpp", headers),
+    cpp_ext("philh_myftp_biz/text/uio.cpp", headers),
+    cpp_ext("philh_myftp_biz/text/hex.cpp", headers),
+    cpp_ext("philh_myftp_biz/text/contains.cpp", headers),
+    cpp_ext("philh_myftp_biz/pc/_pc.cpp", headers),
 )
 
