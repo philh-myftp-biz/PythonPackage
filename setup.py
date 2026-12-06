@@ -5,7 +5,7 @@ from advsetuptools import (
     setup,
 )
 
-update_submodule('headers', force=True, remote=True)
+update_submodule('headers', force=True)
 
 cpp_libs += cpp_lib("headers/hook.py"),
 
