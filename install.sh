@@ -26,7 +26,6 @@ if [ "$1" == "-f" ]; then
     rm -rf "dist"
 
     pip_remove philh_myftp_biz
-    pip_remove auto-python-docs
     
     pip cache purge
 

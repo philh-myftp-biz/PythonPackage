@@ -11,7 +11,6 @@ if "%~1"=="-f" (
     rmdir /s /q "dist"
     
     call :pip_remove philh_myftp_biz
-    call :pip_remove auto-python-docs
     
     pip cache purge
 
