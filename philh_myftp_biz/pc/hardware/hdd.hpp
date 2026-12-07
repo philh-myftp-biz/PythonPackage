@@ -11,6 +11,7 @@
 #include <memory>
 #include <functional>
 #include <optional>
+#include <string_view>
 #include <pybind20/stl.h>
 
 #include <magic_enum/magic_enum_all.hpp>
@@ -219,6 +220,7 @@ struct HardDrive : public Device {
         if (!GetConnected()) return nullopt;
 
         #ifdef WINDOWS
+        try {
             smart_reader::SmartReader reader(Index());
             if (!reader.IsValid())
                 return nullopt;
@@ -226,6 +228,10 @@ struct HardDrive : public Device {
             int temp = reader.GetTemperature();
             if (temp > 0)
                 return static_cast<float>(temp);
+        } catch (const std::exception& e) {
+            if (!stru::has_str<str>(e.what(), "Error: 50"))
+                throw;
+        }
         #endif
 
         return nullopt;
