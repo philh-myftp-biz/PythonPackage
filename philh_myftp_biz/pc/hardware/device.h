@@ -31,10 +31,6 @@ class Device { public:
         return "";
     }
 
-    virtual str GetHealthReport() const {
-        return "";
-    }
-
     virtual HealthStatus GetHealthStatus() const {
         return GetConnected() ? HEALTHY : MISSING;
     }
@@ -54,7 +50,6 @@ class Device { public:
     virtual int GetID() const {
         json j;
         j["name"] = GetName();
-        j["health"] = GetHealthReport();
         j["connected"] = GetConnected();
 
         size_t id = std::hash<str>{}(j.dump());

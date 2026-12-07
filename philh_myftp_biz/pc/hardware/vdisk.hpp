@@ -62,29 +62,6 @@ struct VirtualDisk : public Device {
     }
 
     //===============================================================================
-    // HealthReport
-
-    str GetHealthReport() const override {
-
-        str Status = "Missing";
-        if (GetConnected()) {
-            switch (GetHealthStatus()) {
-                case HEALTHY: Status = "Healthy";
-                case WARNING: Status = "Warning";
-                case NOTGOOD: Status = "NotGood";
-                default: Status = "Unknown";
-            }
-        }
-
-        std::ostringstream msg;
-        msg << "NAME..: " << Name << "\n";
-        msg << "MOUNT.: " << Mount << "\n";
-        msg << "STATUS: " << Status << "\n";
-
-        return msg.str();
-    }
-
-    //===============================================================================
     // Health
 
     HealthStatus GetHealthStatus() const override {

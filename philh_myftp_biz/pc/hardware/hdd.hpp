@@ -135,34 +135,6 @@ struct HardDrive : public Device {
     }
 
     //===============================================================================
-    // HealthReport
-
-    str GetHealthReport() const override {
-
-        str SerialNumber = "N/A";
-        str Model = "N/A";
-        str Status = "Missing";
-        
-        if (GetConnected()) {
-            SerialNumber = SN;
-            Model = hwDisk()->model();
-            switch (GetHealthStatus()) {
-                case HEALTHY: Status = "Healthy";
-                case WARNING: Status = "Warning";
-                case NOTGOOD: Status = "NotGood";
-                default: Status = "Unknown";
-            }
-        }
-
-        std::ostringstream msg;
-        msg << "SERIAL NUMBER: " << SerialNumber << "\n";
-        msg << "MODEL........: " << Model << "\n";
-        msg << "STATUS.......: " << Status << "\n";
-
-        return msg.str();
-    }
-
-    //===============================================================================
     // Health
 
     HealthStatus GetHealthStatus() const override {

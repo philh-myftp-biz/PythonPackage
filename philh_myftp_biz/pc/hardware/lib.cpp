@@ -20,7 +20,6 @@ PYBIND11_MODULE(lib, m) {
         .def_static("search", &Device::search)
         .def("_powershell", &Device::_powershell)
         .def_property_readonly("Name", &Device::GetName)
-        .def_property_readonly("HealthReport", &Device::GetHealthReport)
         .def_property_readonly("HealthStatus", &Device::GetHealthStatus)
         .def_property_readonly("Temperature", &Device::GetTemperature)
         .def_property_readonly("ID", &Device::GetID)
