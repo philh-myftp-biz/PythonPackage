@@ -4,9 +4,9 @@ project(my_pybind_module LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Look for Python and pybind11
+# Look for Python and pybind20
 find_package(Python COMPONENTS Interpreter Development REQUIRED)
-find_package(pybind11 CONFIG REQUIRED)
+find_package(pybind20 CONFIG REQUIRED)
 
 # Include workspace directory
 target_include_directories(my_module PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})

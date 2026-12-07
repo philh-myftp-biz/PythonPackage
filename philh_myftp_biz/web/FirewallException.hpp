@@ -2,7 +2,7 @@
     #pragma warning(disable : 4267)
 #endif
 
-#include <pybind11/pybind11.h>
+#include <pybind20/pybind20.h>
 #include <iostream>
 #include <memory>
 #include <stdexcept>

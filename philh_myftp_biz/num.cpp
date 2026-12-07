@@ -1,5 +1,5 @@
-#include <pybind11/pybind11.h>
-#include <pybind11/stl.h>
+#include <pybind20/pybind20.h>
+#include <pybind20/stl.h>
 #include <string>
 #include <algorithm>
 #include <stdexcept>
@@ -123,7 +123,7 @@ bool is_prime(py::object num_obj) {
 }
 
 // ========================================================
-// Pybind11 Module Definitions
+// pybind20 Module Definitions
 // ========================================================
 PYBIND11_MODULE(num, m) {
 

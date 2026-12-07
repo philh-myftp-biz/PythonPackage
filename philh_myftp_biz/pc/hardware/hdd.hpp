@@ -11,7 +11,7 @@
 #include <memory>
 #include <functional>
 #include <optional>
-#include <pybind11/stl.h>
+#include <pybind20/stl.h>
 
 #include <magic_enum/magic_enum_all.hpp>
 #include <subprocess.hpp>

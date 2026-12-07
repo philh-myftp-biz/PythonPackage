@@ -1,7 +1,7 @@
 #pragma once
-#include <pybind11/chrono.h>
-#include <pybind11/operators.h>
-#include <pybind11/pybind11.h>
+#include <pybind20/chrono.h>
+#include <pybind20/operators.h>
+#include <pybind20/pybind20.h>
 #include "remap.h"
 
 #include <chrono>

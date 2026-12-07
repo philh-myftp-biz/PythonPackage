@@ -1,7 +1,7 @@
 #pragma once
 
-#include <pybind11/pybind11.h>
-#include <pybind11/stl.h>
+#include <pybind20/pybind20.h>
+#include <pybind20/stl.h>
 #include <filesystem>
 #include <string>
 
@@ -11,7 +11,7 @@ struct PathTypeHint {
     py::object i;
 };
 
-namespace pybind11 { namespace detail {
+namespace pybind20 { namespace detail {
     template <> struct type_caster<PathTypeHint> {
     public:
         PYBIND11_TYPE_CASTER(PathTypeHint, const_name("Path"));
