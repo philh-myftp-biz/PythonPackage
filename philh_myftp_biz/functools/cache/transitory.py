@@ -1,7 +1,7 @@
 from ..supports import SupportsStr, SupportsJSON
 from time import perf_counter as now
+from ...pc.Path.lib import loc
 from typing import TypedDict
-from ...pc._pc import loc
 from ...json import Dict
 
 __all__ = [

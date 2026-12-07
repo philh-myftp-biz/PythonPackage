@@ -27,7 +27,7 @@ class _diskcache:
         expire: int|None = None
     ):
         from diskcache import Cache
-        from ...pc._pc import loc
+        from ...pc.Path.lib import loc
 
         if not hasattr(self, 'cache'):
             self.cache = Cache(loc.cache.path)

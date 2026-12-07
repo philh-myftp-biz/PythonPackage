@@ -31,7 +31,7 @@ def temp(
 ) -> 'Path':
     """Get a random path in the temporary directory"""
     from ..text import random
-    from ..pc._pc import loc
+    from ..pc.Path.lib import loc
 
     if id is None:
         _id = random(50)

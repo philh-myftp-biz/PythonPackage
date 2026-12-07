@@ -1,7 +1,7 @@
 from typing import Literal, Generator, TYPE_CHECKING, Any
 from functools import cached_property
 from dataclasses import dataclass
-from .._pc import _Path
+from .lib import loc, _Path
 from ... import file
 
 if TYPE_CHECKING:
@@ -10,6 +10,7 @@ if TYPE_CHECKING:
 from . import patch # Execute patches
 
 __all__ = [
+    "loc",
     "Path",
     "PathPair"
 ]

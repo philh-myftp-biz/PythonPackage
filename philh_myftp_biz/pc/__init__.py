@@ -4,6 +4,7 @@ from os import environ
 __all__ = [
     "Path",
     "PathPair",
+    "loc",
     "cwd",
     "relscan",
     "NAME",
@@ -13,8 +14,8 @@ __all__ = [
 
 if not environ.get('STUBGEN'):
     from typing_extensions import deprecated
-    from ._pc import loc # pyright: ignore[reportUnusedImport]
     from .Path import Path, PathPair
+    from .Path.lib import loc
 
     @deprecated("Use pc.CWD instead")
     def cwd() -> 'Path':

@@ -164,7 +164,7 @@ class Service(Path, Device):
 
     @cached_property
     def logfile(self) -> None | Path:
-        from ..pc._pc import loc
+        from ..pc.Path.lib import loc
 
         path = loc.temp.child('philh_myftp_biz.log')
 

@@ -1,6 +1,6 @@
 import pathlib
 import typing
-from ..Path import Path
+from . import Path
 from typing import overload
 
 loc: _loc

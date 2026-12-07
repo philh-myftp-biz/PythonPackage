@@ -2,8 +2,8 @@
 
 #include "remap.h"
 
-#include "pc/_pc/Path.hpp"
-#include "pc/_pc/loc.hpp"
+#include "pc/Path/_Path.hpp"
+#include "pc/Path/loc.hpp"
 
 PYBIND11_MODULE(lib, m) {
 
