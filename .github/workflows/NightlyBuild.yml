@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   main:
-    uses: minefarts/nightly-pypi-publisher/.github/workflows/run.yml@5da69cf624bd6e98e6025fa8bcff7d2116d46076
+    uses: minefarts/nightly-pypi-publisher/.github/workflows/run.yml@2e4a0e28cbecb0372d930dda5fe911d0db9b0471
     secrets:
       PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
 
