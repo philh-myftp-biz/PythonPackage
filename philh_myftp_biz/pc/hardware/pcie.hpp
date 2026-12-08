@@ -20,11 +20,13 @@ struct PCIeCard : public Device {
 
     static vector<PCIeCard> search() {
         vector<PCIeCard> cards;
-        for (pciutils::pci_dev dev : pciutils::get_devices()) {
-            cards.push_back(PCIeCard(
+        for (auto& dev : pciutils::get_devices()) {
+            PCIeCard card(
                 dev.vendor_id,
                 dev.device_id
-            ));
+            );
+            card._cached_dev = std::move(dev);
+            cards.push_back(std::move(card));
         }        
         return cards;
     }
@@ -63,11 +65,11 @@ struct PCIeCard : public Device {
 
         if (!_cached_dev) {
 
-            for (pciutils::pci_dev dev : pciutils::get_devices()) {
+            for (auto& dev : pciutils::get_devices()) {
                 if (DeviceID == dev.device_id &&
                     VendorID == dev.vendor_id
                 ) {
-                    _cached_dev = dev;
+                    _cached_dev = std::move(dev);
                     break;
                 }
             }
@@ -78,21 +80,19 @@ struct PCIeCard : public Device {
     }
 
     //===============================================================================
-    // Link
+    // FriendlyName
 
     str GetFriendlyName() const {
-        std::ostringstream msg;
-
         pciutils::pci_dev* card = pci_dev();
-
-        if (card->vendor_name && card->device_name) {
-            msg << card->vendor_name;
-            msg << " ";
-            msg << card->device_name;
-        }
-
-        return msg.str();
+        if (card != nullptr
+            && !card->vendor_name.empty()
+            && !card->device_name.empty()
+        ) return card->vendor_name + " " + card->device_name;
+        return {};
     }
+
+    //===============================================================================
+    // Link
 
     str GetLink() const override {
 
