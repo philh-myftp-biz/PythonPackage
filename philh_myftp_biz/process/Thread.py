@@ -108,12 +108,13 @@ class Watcher[T](Thread):
         self.checker = checker
         self.handler = handler
         self.interval = interval
+        self.enabled = True
 
         super().__init__(self._main)
 
     def _main(self) -> None:
         from inspect import signature
-        from ..time import sleep
+        from time import sleep
 
         lvalue: T = None
 
@@ -122,7 +123,9 @@ class Watcher[T](Thread):
         except TypeError:
             params = []
         
-        while sleep(self.interval):
+        while self.enabled:
+            
+            sleep(self.interval)
 
             value = self.checker()
 
