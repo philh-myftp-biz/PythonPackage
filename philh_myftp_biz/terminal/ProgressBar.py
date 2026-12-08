@@ -1,40 +1,14 @@
 # Copyright (c) 2026 Phil Hunt
 
 from typing import Literal, Iterable
-from ..functools import singleton
+from ..process import Looper
 from ..num import nlen
 import sys
 
 __all__ = [
-    "Pipe",
     "_modes",
     "ProgressBar",
 ]
-
-@singleton
-class Pipe:
-
-    def __init__(self) -> None:
-        from ..process import Looper
-        
-        sys.stdout = self
-
-        self.pbar: ProgressBar = None
-
-        Looper(
-            lambda: self.pbar and self.pbar.refresh(),
-            interval = .5
-        )
-
-    def write(self, s:str) -> None:
-
-        if self.pbar and (not self.pbar.tqdm.disable):
-            self.pbar.tqdm.write(s, sys.__stdout__)
-        else:
-            sys.__stdout__.write(s)
-
-    def __getattr__(self, name:str):
-        return getattr(sys.__stdout__, name)
 
 _modes = Literal[
     'SCOUNTER', # Simple Counter
@@ -72,28 +46,32 @@ class ProgressBar:
 
         self.tqdm = tqdm(**kwargs)
 
-        Pipe.pbar = self
+        self.looper = Looper(self.refresh, .5)
+
+    def write(self, s:str):
+        sys.stdout = self
+        self.tqdm.write(s, sys.__stdout__)
 
     def step(self,
         n: float|Iterable = 1
     ) -> None:
-        
-        Pipe.pbar = self
-        
+        sys.stdout = self
         self.tqdm.update(nlen(n))
 
     def stop(self) -> None:
 
-        if Pipe.pbar == self:
-            Pipe.pbar = None
-
         self.tqdm.clear()
         self.tqdm.close()
 
+        self.looper.enabled = False
+
+        if sys.stdout is self:
+            sys.stdout = sys.__stdout__
+
+    __del__ = stop
+
     def refresh(self) -> None:
-
-        Pipe.pbar = self
-
+        sys.stdout = self
         self.tqdm.clear()
         self.tqdm.refresh()
 
@@ -108,4 +86,7 @@ class ProgressBar:
     @property
     def running(self) -> bool:
         return not (self.finished or self.tqdm.disable)
+
+    def __getattr__(self, name:str):
+        return getattr(sys.__stdout__, name)
 
