@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Phil Hunt
+
 #include <pybind20/pybind20.h>
 #include <string>
 

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from inspect import signature
 from functools import wraps
 

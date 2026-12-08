@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from ...functools.cache import TransitoryCache
 from typing import TYPE_CHECKING, Generator
 from .torrent import Torrent

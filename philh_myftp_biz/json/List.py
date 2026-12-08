@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from typing import Callable, Any, Self, Iterable, overload
 from .Collection import Collection
 from random import choice, shuffle

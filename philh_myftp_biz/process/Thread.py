@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from dataclasses import dataclass
 from typing import Callable, Any
 

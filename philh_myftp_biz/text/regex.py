@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from ..functools.supports import SupportsStr
 
 __all__ = [

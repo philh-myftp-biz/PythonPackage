@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from zipfile import ZipFile as _ZipFile
 from functools import cached_property
 from typing import TYPE_CHECKING, Any

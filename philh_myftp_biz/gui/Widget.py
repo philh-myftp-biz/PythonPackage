@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from typing import Callable, Any, TYPE_CHECKING
 
 if TYPE_CHECKING:

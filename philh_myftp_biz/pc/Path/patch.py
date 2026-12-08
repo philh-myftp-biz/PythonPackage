@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 import os
 
 __all__ = []

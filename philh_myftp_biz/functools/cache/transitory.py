@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from ..supports import SupportsStr, SupportsJSON
 from time import perf_counter as now
 from ...pc.Path.lib import loc

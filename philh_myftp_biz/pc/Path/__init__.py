@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from typing import Literal, Generator, TYPE_CHECKING, Any
 from functools import cached_property
 from dataclasses import dataclass

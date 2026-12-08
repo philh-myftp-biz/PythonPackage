@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from advsetuptools import (
     update_submodule,
     cpp_lib,

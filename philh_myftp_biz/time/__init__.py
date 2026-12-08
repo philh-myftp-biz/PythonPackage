@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from ._time import Stopwatch, Timeout, TimeStamp
 
 from_stamp = TimeStamp # TODO deprecated

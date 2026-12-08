@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Phil Hunt
+
 #include <string>
 #include <iostream>
 #include <filesystem>

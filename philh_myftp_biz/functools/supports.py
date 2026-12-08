@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from typing import (
     runtime_checkable, Protocol,
     SupportsInt, SupportsFloat, SupportsBytes 

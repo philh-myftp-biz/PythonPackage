@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from typing import TYPE_CHECKING, Any
 from ..json import SupportsJSON
 

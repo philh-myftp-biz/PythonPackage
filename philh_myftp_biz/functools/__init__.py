@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from typing import Any, Callable, TYPE_CHECKING
 
 __all__ = [

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from traceback import extract_stack
 from types import FunctionType
 from os.path import basename

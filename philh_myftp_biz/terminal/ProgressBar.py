@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from typing import Literal, Iterable
 from ..functools import singleton
 from ..num import nlen

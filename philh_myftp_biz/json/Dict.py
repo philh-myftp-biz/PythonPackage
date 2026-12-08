@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from typing import ItemsView, KeysView, ValuesView, Callable
 from .Collection import Collection
 

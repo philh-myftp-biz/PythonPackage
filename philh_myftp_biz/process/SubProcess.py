@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from typing import Literal, TYPE_CHECKING, Any, TypedDict
 from ..text.uio import UnconsumingIO
 from .Thread import ThreadedFunc

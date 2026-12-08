@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from fnmatch import fnmatch as like
 from functools import cache
 from os import environ

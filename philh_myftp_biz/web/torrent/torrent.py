@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from qbittorrentapi.exceptions import NotFound404Error as TorrentNotFoundError
 from ...functools.cache.prop import cached_property
 from typing import TYPE_CHECKING, Literal

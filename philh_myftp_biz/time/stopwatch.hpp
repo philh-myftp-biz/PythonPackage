@@ -1,4 +1,6 @@
+// Copyright (c) 2026 Phil Hunt
 #pragma once
+
 #include <pybind20/chrono.h>
 #include <pybind20/operators.h>
 #include <pybind20/pybind20.h>

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from .SubProcess import TerminalMap, _TerminalMap
 from functools import cached_property
 from ..pc.Path import Path

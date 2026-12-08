@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from argparse import ArgumentParser
 from ..functools import singleton
 from typing import Callable, Any

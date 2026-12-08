@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from functools import cached_property
 from ..functools import singleton
 from typing import TYPE_CHECKING

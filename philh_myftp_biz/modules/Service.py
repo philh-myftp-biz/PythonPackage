@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from ..pc.hardware import Device, HealthStatus as HS
 from functools import cached_property
 from typing import TYPE_CHECKING

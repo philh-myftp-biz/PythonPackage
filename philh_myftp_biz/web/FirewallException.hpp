@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Phil Hunt
+
 #ifdef _MSC_VER
     #pragma warning(disable : 4267)
 #endif

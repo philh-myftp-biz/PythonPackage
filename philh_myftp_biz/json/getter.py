@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from operator import itemgetter
 from itertools import chain
 from typing import overload

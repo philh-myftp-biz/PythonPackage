@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from ..functools import force_in_types
 from .SysTask import SysTask, rscan
 from ..pc.Path import Path

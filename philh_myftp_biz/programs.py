@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from typing import TYPE_CHECKING
 from functools import partial
 

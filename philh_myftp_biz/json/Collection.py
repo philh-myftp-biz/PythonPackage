@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from typing import Self, Any, Iterator
 from typing import get_args
 from copy import deepcopy

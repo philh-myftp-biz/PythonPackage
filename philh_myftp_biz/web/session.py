@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from requests.adapters import HTTPAdapter as _HTTPAdapter
 from requests_cache import CachedSession as _CachedSession
 from urllib3.util import Retry as _Retry

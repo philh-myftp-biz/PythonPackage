@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from .torrent.models import MovieData, ShowData, EpisodeData
 from typing import Literal
 from .url import URL

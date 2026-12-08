@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from typing import Literal, TYPE_CHECKING
 from functools import cache
 from sys import platform

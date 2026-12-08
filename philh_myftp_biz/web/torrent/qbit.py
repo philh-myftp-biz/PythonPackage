@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from ...functools import singleton
 from typing import TYPE_CHECKING
 from logger2 import Log

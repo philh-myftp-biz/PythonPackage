@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from qbittorrentapi import TorrentFile as _TorrentFile
 from ...functools import cached_property
 from .qbit import qBitTorrent as qbit

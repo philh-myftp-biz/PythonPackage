@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from inspect import isclass, isfunction, ismethod, getmembers
 from requests.structures import CaseInsensitiveDict as cdict
 

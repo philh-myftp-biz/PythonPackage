@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from functools import cache
 from typing import Literal
 from sys import maxsize

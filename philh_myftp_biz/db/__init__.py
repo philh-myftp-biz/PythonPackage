@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from enum import StrEnum
 
 __all__ = [

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from git.exc import InvalidGitRepositoryError as InvalidRepoError
 from typing import TYPE_CHECKING
 

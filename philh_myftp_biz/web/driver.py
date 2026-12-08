@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from ..functools.force_types import force_in_types
 from ..functools import single_use, is_iterable
 from selenium.webdriver.remote.webelement import WebElement

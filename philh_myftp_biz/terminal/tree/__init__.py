@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from requests.structures import CaseInsensitiveDict as cdict
 from .branch import get_branches
 from .tree import Tree

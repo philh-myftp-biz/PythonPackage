@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Phil Hunt
 
 sudo apt update
 sudo apt install -y python3

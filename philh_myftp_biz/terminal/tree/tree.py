@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Phil Hunt
+
 from inspect import getdoc, isfunction
 from .branch import get_branches
 
