@@ -11,7 +11,7 @@ def get_branches[T](cls:type[T], recurse:bool):
 
     items: cdict = cdict()
 
-    inst: list[T] = []
+    inst: None|T = None
 
     for key, val in getmembers(cls):
 
@@ -22,8 +22,9 @@ def get_branches[T](cls:type[T], recurse:bool):
             items[key] = val
 
         elif ismethod(val):
-            if not inst: inst += [cls()]
-            items[key] = getattr(inst[0], key)
+            if not inst:
+                inst = cls()
+            items[key] = getattr(inst, key)
 
         elif isclass(val):
             items[key] = get_branches(val, True) if recurse else val
