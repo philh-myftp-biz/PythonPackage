@@ -12,13 +12,15 @@ update_submodule('headers', force=True)
 headers = cpp_lib("headers/hook.py")
 
 setup(
-    cpp_ext("philh_myftp_biz/pc/hardware/lib.cpp", headers),
-    cpp_ext("philh_myftp_biz/num.cpp", headers),
-    cpp_ext("philh_myftp_biz/web/_web.cpp", headers),
-    cpp_ext("philh_myftp_biz/time/_time.cpp", headers),
-    cpp_ext("philh_myftp_biz/text/uio.cpp", headers),
-    cpp_ext("philh_myftp_biz/text/hex.cpp", headers),
-    cpp_ext("philh_myftp_biz/text/contains.cpp", headers),
-    cpp_ext("philh_myftp_biz/pc/Path/lib.cpp", headers),
+    cpp_exts = [
+        cpp_ext("philh_myftp_biz/pc/hardware/lib.cpp", headers),
+        cpp_ext("philh_myftp_biz/num.cpp", headers),
+        cpp_ext("philh_myftp_biz/web/_web.cpp", headers),
+        cpp_ext("philh_myftp_biz/time/_time.cpp", headers),
+        cpp_ext("philh_myftp_biz/text/uio.cpp", headers),
+        cpp_ext("philh_myftp_biz/text/hex.cpp", headers),
+        cpp_ext("philh_myftp_biz/text/contains.cpp", headers),
+        cpp_ext("philh_myftp_biz/pc/Path/lib.cpp", headers),
+    ],
 )
 
