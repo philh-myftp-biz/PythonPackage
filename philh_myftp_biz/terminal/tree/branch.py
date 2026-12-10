@@ -1,6 +1,6 @@
 # Copyright (c) 2026 Phil Hunt
 
-from inspect import isclass, isfunction, ismethod, getmembers
+from inspect import isclass, isfunction, ismethod, isbuiltin, getmembers
 from requests.structures import CaseInsensitiveDict as cdict
 
 __all__ = [
@@ -18,7 +18,7 @@ def get_branches[T](cls:type[T], recurse:bool):
         if key.startswith('_'): 
             pass
 
-        elif isfunction(val):
+        elif isfunction(val) or isbuiltin(val):
             items[key] = val
 
         elif ismethod(val):
