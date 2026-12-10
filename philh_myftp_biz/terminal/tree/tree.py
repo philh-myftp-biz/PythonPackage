@@ -10,6 +10,10 @@ __all__ = [
 class Tree:
     """Base Command Tree"""
 
+    def exit():
+        """Exit the cmd tree session"""
+        # help msg placeholder
+
     @classmethod
     def help(cls, *args: str) -> None:
         """Display help message"""
