@@ -9,12 +9,10 @@ from ... import file
 if TYPE_CHECKING:
     from .helpers import _mtime, _cd
 
-from . import patch # Execute patches
-
 __all__ = [
     "loc",
     "Path",
-    "PathPair"
+    "PathPair",
 ]
 
 #========================================================
