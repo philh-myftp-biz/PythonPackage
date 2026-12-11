@@ -57,11 +57,11 @@ struct PCIeCard : public Device {
     }
 
     //===============================================================================
-    // pci_dev
+    // pci_card
 
-    mutable optional<pciutils::pci_dev> _cached_dev;
+    mutable optional<pciutils::pci_card> _cached_dev;
     
-    pciutils::pci_dev* pci_dev() const {
+    pciutils::pci_card* pci_card() const {
 
         if (!_cached_dev) {
 
@@ -83,7 +83,7 @@ struct PCIeCard : public Device {
     // FriendlyName
 
     str GetFriendlyName() const {
-        pciutils::pci_dev* card = pci_dev();
+        pciutils::pci_card* card = pci_card();
         if (card != nullptr
             && !card->vendor_name.empty()
             && !card->device_name.empty()
@@ -97,7 +97,7 @@ struct PCIeCard : public Device {
     str GetLink() const override {
 
         std::ostringstream msg;
-        pciutils::pci_dev* card = pci_dev();
+        pciutils::pci_card* card = pci_card();
         
         if (card != nullptr) {
             msg << "https://admin.pci-ids.ucw.cz/read/PC/";
@@ -120,7 +120,7 @@ struct PCIeCard : public Device {
     // Connected
     
     bool GetConnected() const override {
-        return pci_dev() != nullptr;
+        return pci_card() != nullptr;
     }
     
     //===============================================================================
