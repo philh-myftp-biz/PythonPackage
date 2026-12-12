@@ -28,6 +28,8 @@
     #include <HardView/Headers/SMART/SMART.hpp>
 #endif
 
+using stru::has_str;
+
 struct HardDrive : public Device {
 
     static vector<HardDrive> search() {
@@ -140,7 +142,14 @@ struct HardDrive : public Device {
 
     HealthStatus GetHealthStatus() const override {
         if (!GetConnected()) return MISSING;
-        if (GetTemperature().value_or(0) >= 55.0f) return WARNING;
+
+        try {
+            if (GetTemperature().value_or(0) >= 55.0f) return WARNING;
+        } catch (const std::exception& e) {
+            if (has_str<str>(e.what(), "Error: 2"))
+                return NOTGOOD;
+            throw;
+        }
 
         #ifdef WINDOWS
             json data = _powershell("");
@@ -202,7 +211,7 @@ struct HardDrive : public Device {
             if (temp > 0)
                 return static_cast<float>(temp);
         } catch (const std::exception& e) {
-            if (!stru::has_str<str>(e.what(), "Error: 50"))
+            if (!has_str<str>(e.what(), "Error: 50"))
                 throw;
         }
         #endif
