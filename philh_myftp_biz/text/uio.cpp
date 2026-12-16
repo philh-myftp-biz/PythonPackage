@@ -31,9 +31,15 @@ class UnconsumingIO { public:
         this->write(sdata.cast<str>());
     }
 
+    str _read(py::object size = py::none()) {
+        str data = _stream.attr("read")().cast<str>();
+        _buffer += data;
+        return data;
+    }
+
     str read(py::object size = py::none()) {
         
-        _buffer += _stream.attr("read")().cast<str>();
+        (void)_read(size);
 
         if (size.is_none())
             return _buffer;
@@ -55,6 +61,7 @@ PYBIND11_MODULE(uio, m) {
         .def(py::init<py::object>(), py::arg("stream"))
         .def("write", py::overload_cast<const str&>(&UnconsumingIO::write))
         .def("write", py::overload_cast<const py::bytes&>(&UnconsumingIO::write))
+        .def("_read", &UnconsumingIO::_read, py::arg("size") = py::none())
         .def("read", &UnconsumingIO::read, py::arg("size") = py::none());
 
 }

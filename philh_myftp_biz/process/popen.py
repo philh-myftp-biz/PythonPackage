@@ -83,7 +83,7 @@ class Popen2(Popen):
 
     def _flush(self):
         for uio, tio in self._io_map.items():
-            if (val := uio.read()):
+            if (val := uio._read()):
                 tio.write(val)
                 tio.flush()
 
