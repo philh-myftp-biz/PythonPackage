@@ -39,9 +39,13 @@ class Popen2(Popen):
 
         # =====================================
 
+        self._print_t = None
         if show:
-            t = Thread(target=self._print)
-            t.start()
+            self._print_t = Thread(
+                target = self._print,
+                daemon = True
+            )
+            self._print_t.start()
 
     @property
     def finished(self) -> bool:
@@ -51,6 +55,12 @@ class Popen2(Popen):
     def running(self) -> bool:
         return self.poll() is None
 
+    def wait(self, timeout:float|None = None) -> int:
+        n = super().wait(timeout)
+        if self._print_t:
+            self._print_t.join()
+        return n
+    
     def _print(self) -> None:
         while self.running:
             
