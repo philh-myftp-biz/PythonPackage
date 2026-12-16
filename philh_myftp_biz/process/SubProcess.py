@@ -70,11 +70,11 @@ class SubProcess:
         terminal: None|Literal['cmd', 'ps', 'psfile', 'py', 'pym', 'vbs'] = 'cmd',
         dir: 'Path|None' = None
     ) -> None:
-        from subprocess import Popen, PIPE
         from ..array import stringify
         from .SysTask import SysTask
+        from .popen import Popen2
         from logger2 import Log
-        from ..pc import Path, cwd
+        from ..pc import Path
 
         # =====================================
 
@@ -94,37 +94,26 @@ class SubProcess:
 
         Log.VERB(f'Running Subprocess:\n{args=}\n{dir=}\nhide={self._hide}\nwait={self._wait}')
 
-        self._process = Popen(
-            args = args,
-            cwd = str(dir or cwd()),
-            stdout = PIPE,
-            stderr = PIPE,
-            text = True,
-            errors = 'ignore'
+        self._process = Popen2(
+            args = args, 
+            cwd = dir,
+            show = not self._hide,
         )
 
-        self._task = SysTask(self._process.pid)
-
-        self.stop = self._task.stop
-
+        self.stop = self._process.kill
+        self.wait = self._process.wait
         self.send = self._process.communicate
+        self.stdout = self._process.out
+        self.stderr = self._process.err
 
         # =====================================
-
-        self.stdout = UnconsumingIO(self._process.stdout)
-        self.stderr = UnconsumingIO(self._process.stderr)
-
-        # =====================================
-
-        if not self._hide:
-            self.__print()
 
         if self._wait:
             self.wait()
 
     @property
     def finished(self) -> bool:
-        return (not self.running)
+        return self._process.finished
 
     def output(self,
         format: Literal['json', 'hex'] = None,
@@ -149,28 +138,18 @@ class SubProcess:
 
     @property
     def running(self) -> bool:
-        return self._task.exists
+        return self._process.running
     
-    def wait(self):
-        while self.running:
-            pass
-
     def __getstate__(self):
 
         state = self.__dict__.copy()
 
         state.pop('_process', 0)
-        state.pop('__print', 0)
+        state.pop('stop', 0)
+        state.pop('wait', 0)
         state.pop('send', 0)
 
         return state
-
-    @ThreadedFunc
-    def __print(self) -> None:
-        from ..terminal import write
-        while self.running:
-            write(self.stdout.read(), 'out', True)
-            write(self.stderr.read(), 'err', True)
 
 class Run(SubProcess):
     _hide = False
