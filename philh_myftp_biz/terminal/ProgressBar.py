@@ -49,21 +49,21 @@ class ProgressBar:
         self.looper = Looper(self.refresh, .5)
 
     def write(self, s:str):
-        sys.stdout = self
-        self.tqdm.write(s, sys.__stdout__)
+        self.refresh()
+        self.tqdm.write(s, sys.__stdout__, end="")
 
     def step(self,
         n: float|Iterable = 1
     ) -> None:
-        sys.stdout = self
+        self.refresh()
         self.tqdm.update(nlen(n))
 
     def stop(self) -> None:
 
+        self.looper.enabled = False
+
         self.tqdm.clear()
         self.tqdm.close()
-
-        self.looper.enabled = False
 
         if sys.stdout is self:
             sys.stdout = sys.__stdout__
@@ -71,6 +71,8 @@ class ProgressBar:
     __del__ = stop
 
     def refresh(self) -> None:
+        if not self.looper.enabled:
+            return
         sys.stdout = self
         self.tqdm.clear()
         self.tqdm.refresh()
