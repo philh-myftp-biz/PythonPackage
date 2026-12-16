@@ -1,14 +1,18 @@
 # Copyright (c) 2026 Phil Hunt
 
+from subprocess import Popen, STDOUT, PIPE
+from typing import Any, Iterable, Literal
 from ..text.uio import UnconsumingIO
-from subprocess import Popen, PIPE
-from typing import Any, Iterable
 from threading import Thread
 from time import sleep
 
 import sys
 
-__all__ = ['Popen2']
+__all__ = [
+    "Popen2",
+    "STDOUT",
+    "PIPE",
+]
 
 class Popen2(Popen):
 
@@ -16,6 +20,7 @@ class Popen2(Popen):
         args: Iterable[Any],
         cwd: Any = None,
         show: bool = True,
+        stderr: Literal[PIPE, STDOUT] = PIPE,
     ) -> None:
         
         # =====================================
@@ -27,7 +32,7 @@ class Popen2(Popen):
             args = [str(a) for a in args],
             cwd = cwd,
             stdout = PIPE,
-            stderr = PIPE,
+            stderr = stderr,
             text = True,
             errors = 'ignore'
         )
@@ -35,7 +40,11 @@ class Popen2(Popen):
         # =====================================
 
         self.out = UnconsumingIO(self.stdout)
-        self.err = UnconsumingIO(self.stderr)
+
+        if stderr == STDOUT:
+            self.err = UnconsumingIO("")
+        else: 
+            self.err = UnconsumingIO(self.stderr)
 
         self._io_map = {
             self.out: sys.stdout,

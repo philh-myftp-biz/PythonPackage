@@ -20,6 +20,8 @@ __all__ = [
     "modscan",
     "SubVenv",
     "Popen2",
+    "STDOUT",
+    "PIPE",
 ]
 
 from .SubProcess import SubProcess, Run, RunHidden, Start, StartHidden, TerminalMap
@@ -32,5 +34,5 @@ from .pymod import PyModule, modscan
 
 from .Venv import SubVenv 
 
-from .popen import Popen2
+from .popen import Popen2, STDOUT, PIPE
 
