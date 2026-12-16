@@ -58,7 +58,7 @@ class ProgressBar:
         self.refresh()
         self.tqdm.update(nlen(n))
 
-    def stop(self) -> None:
+    def stop(self, *_, **__) -> None:
 
         self.looper.enabled = False
 
@@ -69,6 +69,7 @@ class ProgressBar:
             sys.stdout = sys.__stdout__
 
     __del__ = stop
+    __exit__ = stop
 
     def refresh(self) -> None:
         if not self.looper.enabled:
@@ -91,4 +92,8 @@ class ProgressBar:
 
     def __getattr__(self, name:str):
         return getattr(sys.__stdout__, name)
+
+    def __enter__(self) -> 'ProgressBar':
+        self.refresh()
+        return self
 

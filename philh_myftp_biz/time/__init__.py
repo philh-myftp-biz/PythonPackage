@@ -82,16 +82,14 @@ def sleep(
     # If show is True
     if show:
 
-        pbar = ProgressBar(s)
+        with ProgressBar(s) as pbar:
     
-        # loop once for each second
-        for _ in range(s):
+            # loop once for each second
+            for _ in range(s):
 
-            sleep(1)
+                sleep(1)
 
-            pbar.step()
-
-        pbar.stop()
+                pbar.step()
 
     else:
         sleep(s)
