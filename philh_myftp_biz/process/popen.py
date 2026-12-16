@@ -4,6 +4,7 @@ from subprocess import Popen, STDOUT, PIPE
 from typing import Any, Iterable, Literal
 from ..text.uio import UnconsumingIO
 from threading import Thread
+from os import set_blocking
 from time import sleep
 
 import sys
@@ -33,17 +34,18 @@ class Popen2(Popen):
             cwd = cwd,
             stdout = PIPE,
             stderr = stderr,
-            text = True,
-            errors = 'ignore'
+            bufsize = 0,
         )
 
         # =====================================
 
+        set_blocking(self.stdout.fileno(), False)
         self.out = UnconsumingIO(self.stdout)
 
         if stderr == STDOUT:
             self.err = UnconsumingIO("")
         else: 
+            set_blocking(self.stderr.fileno(), False)
             self.err = UnconsumingIO(self.stderr)
 
         self._io_map = {
