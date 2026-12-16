@@ -1,6 +1,6 @@
 # Copyright (c) 2026 Phil Hunt
 
-from typing import Literal, TYPE_CHECKING
+from typing import Literal, TYPE_CHECKING, Callable
 from functools import cache
 from sys import platform
 from ..db import Color
@@ -18,6 +18,7 @@ __all__ = [
     "Log",
     "_cls_hex",
     "_cls_cmd",
+    "setTitle",
     "width",
     "del_last_line",
     "is_elevated",
@@ -46,6 +47,14 @@ from logger2 import Log
 
 _cls_hex = '8005951a000000000000008c162a2a2a20436c656172205465726d696e616c202a2a2a942e'
 _cls_cmd: str = ("cls" if platform=='win32' else "clear")
+
+#========================================================
+
+setTitle: Callable[[str], None]
+
+if platform == "win32":
+    from ctypes import windll
+    setTitle = windll.kernel32.SetConsoleTitleW
 
 #========================================================
 
