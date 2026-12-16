@@ -37,6 +37,11 @@ class Popen2(Popen):
         self.out = UnconsumingIO(self.stdout)
         self.err = UnconsumingIO(self.stderr)
 
+        self._io_map = {
+            self.out: sys.stdout,
+            self.err: sys.stderr,
+        }
+
         # =====================================
 
         self._print_t = None
@@ -63,11 +68,13 @@ class Popen2(Popen):
     
     def _print(self) -> None:
         while self.running:
-            
-            sys.stdout.write(self.out.read())
-            sys.stdout.flush()
-            
-            sys.stderr.write(self.err.read())
-            sys.stderr.flush()
+            self._flush()
             sleep(.01)
+        self._flush()
+
+    def _flush(self):
+        for uio, tio in self._io_map.items():
+            if (val := uio.read()):
+                tio.write(val)
+                tio.flush()
 
