@@ -32,7 +32,15 @@ class UnconsumingIO { public:
     }
 
     str _read(py::object size = py::none()) {
-        str data = _stream.attr("read")().cast<str>();
+        py::object raw = _stream.attr("read")();
+        str data = "";
+
+        if (py::isinstance<py::bytes>(raw))
+            raw = raw.attr("decode")("utf-8", "ignore");
+        
+        if (py::isinstance<py::str>(raw))
+            data = raw.cast<str>();
+
         _buffer += data;
         return data;
     }
