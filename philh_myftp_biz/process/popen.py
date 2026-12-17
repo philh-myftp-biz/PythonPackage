@@ -6,7 +6,6 @@ from ..text.uio import UnconsumingIO
 from threading import Thread
 from os import set_blocking
 from time import sleep
-
 import sys
 
 __all__ = [
@@ -62,6 +61,10 @@ class Popen2(Popen):
                 daemon = True
             )
             self._print_t.start()
+
+    @property
+    def ok(self) -> bool:
+        return self.poll() in (None, 0)
 
     @property
     def finished(self) -> bool:
