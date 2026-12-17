@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Phil Hunt
 
-from subprocess import Popen, STDOUT, PIPE
-from typing import Any, Iterable, Literal
+from subprocess import Popen, STDOUT, PIPE, CalledProcessError
+from typing import Any, Iterable, Literal, NoReturn
 from ..text.uio import UnconsumingIO
 from threading import Thread
 from os import set_blocking
@@ -65,6 +65,15 @@ class Popen2(Popen):
     @property
     def ok(self) -> bool:
         return self.poll() in (None, 0)
+    
+    def check(self) -> None | NoReturn:
+        if not self.ok:
+            raise CalledProcessError(
+                self.returncode,
+                self.args,
+                output = self.out.read(),
+                stderr = self.err.read(),
+            )
 
     @property
     def finished(self) -> bool:
