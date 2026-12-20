@@ -17,10 +17,11 @@ class SharedBuffer:
     def __init__(self) -> None:
         
         self.entries = []
-
-        self.__iadd__ = self.entries.append
-
         self.add = self.entries.append
+
+    def __iadd__(self, entry):
+        self.entries.append(entry)
+        return self
 
     def __iter__(self):
         return self
