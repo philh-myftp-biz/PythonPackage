@@ -223,17 +223,16 @@ class Path(_Path):
                 srcIO = file.src.open('rb')
                 dstIO = file.dst.open('wb')
 
-                for chunk in iter(lambda: srcIO.read(8192), b""):
-                    pbar.step(chunk)
-                    dstIO.write(chunk)
-
-                srcIO.close()
-                dstIO.close()
+                with srcIO, dstIO:
+                    for chunk in iter(lambda: srcIO.read(8192), b""):
+                        pbar.step(chunk)
+                        dstIO.write(chunk)
 
             pbar.stop()
 
         except:
-            (f.dst.delete() for f in files)
+            for f in files:
+                f.dst.delete()
             raise
 
     def move(self, dst:Any) -> None:
