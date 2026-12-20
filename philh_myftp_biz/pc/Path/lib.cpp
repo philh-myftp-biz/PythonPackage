@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Phil Hunt
 
 #include <pybind20/pybind20.h>
+#include <pybind20/dynamic_type_hint.h>
 
 #include "remap.h"
 
@@ -9,8 +10,7 @@
 
 PYBIND11_MODULE(lib, m) {
 
-    py::class_<PathTypeHint> _path_hint(m, "Path", py::module_local());
-    _path_hint.attr("__module__") = py::cast(".Path");
+    py::register_dynamic_type_hint<PathTypeHint>(m);
 
     py::class_<_Path>(m, "_Path")
         .def(py::init<py::object>())

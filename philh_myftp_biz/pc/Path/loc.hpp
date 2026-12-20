@@ -2,26 +2,14 @@
 #pragma once
 
 #include <pybind20/pybind20.h>
+#include <pybind20/dynamic_type_hint.h>
 #include <pybind20/stl.h>
 #include <filesystem>
 #include <string>
 
 #include "remap.h"
 
-struct PathTypeHint {
-    py::object i;
-};
-
-namespace pybind20 { namespace detail {
-    template <> struct type_caster<PathTypeHint> {
-    public:
-        PYBIND11_TYPE_CASTER(PathTypeHint, const_name("Path"));
-
-        static handle cast(PathTypeHint src, return_value_policy /* policy */, handle /* parent */) {
-            return src.i.release();
-        }
-    };
-}}
+PYBIND20_DYNAMIC_TYPE_HINT(PathTypeHint, ".Path", "Path")
 
 class _loc { public:
 
