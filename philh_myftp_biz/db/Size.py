@@ -1,8 +1,7 @@
 # Copyright (c) 2026 Phil Hunt
 
-from functools import cache
 from typing import Literal
-from sys import maxsize
+from re import search
 
 __all__ = [
     "units",
@@ -35,8 +34,6 @@ size.conv_factors['B'] -> 1
 size.conv_factors['KB'] -> 1024
 """
 
-@staticmethod
-@cache
 def to_bytes(string:str) -> float:
     """
     Convert Size String to bytes
@@ -45,7 +42,6 @@ def to_bytes(string:str) -> float:
     size.to_bytes('10B') -> 10
     size.to_bytes('10GB')
     """
-    from re import search
 
     match = search(
         pattern = r"(\d+(\.\d+)?)\s*([a-zA-Z]+)",
@@ -62,7 +58,7 @@ def to_bytes(string:str) -> float:
 def from_bytes(
     value: float,
     unit: units | None = None,
-    ndigits: int = maxsize
+    ndigits: int | None = None
 ) -> str:
     """
     Get Size String from bytes
