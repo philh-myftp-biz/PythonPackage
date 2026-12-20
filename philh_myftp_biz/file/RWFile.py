@@ -84,11 +84,13 @@ class PKL[T](TXT):
 
     def read(self) -> T:
         from dill import load        
-        return load(self.rb)
+        with self.rb as f:
+            return load(f)
 
     def save(self, value:T) -> None:
         from dill import dump        
-        dump(file=self.wb, obj=value)
+        with self.wb as f:
+            dump(file=f, obj=value)
 
 @dataclass
 class JSON[T](TXT):
@@ -98,58 +100,57 @@ class JSON[T](TXT):
 
     def read(self) -> T:
         from json import load
-        return load(self.r)
+        with self.r as f:
+            return load(f)
 
     def save(self, data:T) -> None:
         from json import dump
-        dump(
-            obj = data,
-            fp = self.w,
-            indent = self.indent,
-        )
+        with self.w as f:
+            dump(data, f, indent=self.indent)
 
 class INI[K,V](TXT):
     """.INI/.PROPERTIES File"""
 
-    @property
-    def obj(self):
-        from configobj import ConfigObj
-        return ConfigObj( str(self.path) )
-    
     def read(self) -> dict[K,V]:
-        return self.obj.dict()
+        from configobj import ConfigObj
+        obj = ConfigObj( str(self.path) )
+        return obj.dict()
     
-    def save(self, data:dict[K,V]) -> None:
-        obj = self.obj
-        obj.merge(data)
+    def save(self, data: dict[K, V]) -> None:
+        from configobj import ConfigObj
+        obj = ConfigObj(data)
+        obj.filename = str(self.path)
         obj.write()
 
-class YAML[K,V](TXT):
+class YAML[K, V](TXT):
     """.YML/.YAML File"""
     
     def read(self) -> dict[K,V]:
         from yaml import safe_load
-        return safe_load(self.r)
+        with self.r as f:
+            return safe_load(f) or {}
     
     def save(self, data:dict[K,V]) -> None:
         from yaml import dump
-        dump(
-            data = data, 
-            stream = self.w,
-            default_flow_style = False,
-            sort_keys = False
-        )
+        with self.w as f:
+            dump(
+                data, f,
+                default_flow_style = False,
+                sort_keys = False
+            )
 
 class CSV(TXT):
     """.CSV File"""
 
     def read(self) -> list[list[str]]:
         from csv import reader
-        return list(reader(self.r))
+        with self.path.open('r', newline='') as f:
+            return list(reader(f))
 
     def save(self, data:list[list[str]]) -> None:
         from csv import writer
-        writer(self.w).writerows(data)
+        with self.path.open('w', newline='') as f:
+            writer(f).writerows(data)
 
 @dataclass
 class TOML[K,V](TXT):
@@ -159,13 +160,11 @@ class TOML[K,V](TXT):
 
     def read(self) -> dict[K,V]:
         from toml import load
-        return load(self.r) # pyright: ignore[reportReturnType]
+        with self.r as f:
+            return load(f)  # pyright: ignore[reportReturnType]
         
     def save(self, data:dict[K,V]) -> None:
         from tomli_w import dump
-        dump(
-            obj = data,
-            fp = self.wb,
-            indent = self.indent,
-        )
+        with self.wb as f:
+            dump(data, f, indent=self.indent)
 
