@@ -84,7 +84,9 @@ class Path(_Path):
         return f'{self.path:{spec}}'
 
     def __eq__(self, other:object) -> bool:
-        return (self.path == self._parse(other))
+        o = self._parse(other)
+        o = self._posix(o)
+        return (self.path == o)
         
     @property
     def fsize(self) -> str:

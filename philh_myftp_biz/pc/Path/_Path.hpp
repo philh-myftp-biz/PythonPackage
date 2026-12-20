@@ -22,6 +22,7 @@ class _Path { public:
     _Path(py::object raw_path) {
 
         path = _parse(raw_path);
+        path = _posix(path);
 
         wpath = path;
         std::replace(wpath.begin(), wpath.end(), '/', '\\');
@@ -44,6 +45,11 @@ class _Path { public:
         } else {
             fpath = py::str(path_obj).cast<str>();
         }
+
+        return fpath;    
+    }
+
+    static str _posix(str fpath) {
 
         if (fpath.empty())
             fpath = ".";
