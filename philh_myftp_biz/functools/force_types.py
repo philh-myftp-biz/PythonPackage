@@ -5,7 +5,7 @@ from functools import wraps
 
 __all__ = [
     "force_in_types",
-    "force_out_types",
+    "force_out_type",
 ]
 
 def force_in_types(func):
