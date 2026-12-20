@@ -269,21 +269,19 @@ class Path(_Path):
         n: int = -1,
     ):
         with self.open(mode) as f:
-            return f.read(n=n)
+            return f.read(n)
 
     @property
     def text(self) -> str:
-        with self.open('r') as f:
-            return f.read()
+        return self.read('r')
 
     @property
     def bytes(self) -> bytes:
-        with self.open('rb') as f:
-            return f.read()
+        return self.read('rb')
     
     def chunks(self, n:int=8192):
         with self.open("rb") as f:
-            yield from iter(lambda: f.read(n=n), b"")
+            yield from iter(lambda: f.read(n), b"")
 
     @property
     def siblings(self):
