@@ -29,6 +29,8 @@ PYBIND11_MODULE(lib, m) {
         .def("__truediv__", &_Path::operator/)
         .def_readonly("path", &_Path::path)
         .def_readonly("wpath", &_Path::wpath)
+        .def_property_readonly("children", &_Path::_iter<fs::directory_iterator>)
+        .def_property_readonly("descendants", &_Path::_iter<fs::recursive_directory_iterator>)
         .def_property_readonly("ext", &_Path::ext)
         .def_property_readonly("size", &_Path::size)
         .def_property_readonly("name", &_Path::name)

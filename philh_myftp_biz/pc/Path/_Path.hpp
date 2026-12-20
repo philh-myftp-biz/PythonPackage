@@ -75,6 +75,15 @@ class _Path : public fs::path { public:
         return _Path(lhs / _parse(rhs));
     }
 
+    template <typename Iter>
+    vector<_Path> _iter() const {
+        vector<_Path> out;
+        for (const auto& entry : Iter(*this)) {
+            out.emplace_back(entry.path());
+        }
+        return out;
+    }
+
     std::string name() {
         if (is_file()) {
             return stem().string();
