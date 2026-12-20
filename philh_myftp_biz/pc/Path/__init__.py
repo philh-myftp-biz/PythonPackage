@@ -2,6 +2,7 @@
 
 from typing import Literal, Generator, TYPE_CHECKING, Any
 from functools import cached_property
+from pathlib import PurePosixPath
 from .helpers import PathPair
 from .lib import loc, _Path
 from ... import file
@@ -32,6 +33,8 @@ class Path(_Path):
         
         super().__init__(path)
 
+        self._pure = PurePosixPath(self.path)
+
         self.set_access = _set_access(self)
         self.mtime = _mtime(self)
         self.visibility = _visibility(self)
@@ -56,11 +59,7 @@ class Path(_Path):
     
     def is_child(self, parent:'Path') -> bool:
         """Check if this path is a child or descendant of a parent directory"""
-        from pathlib import PurePosixPath
-
-        p = PurePosixPath(parent.path)
-        s = PurePosixPath(self.path)
-        return s.is_relative_to(p)
+        return self._pure.is_relative_to(parent._pure)
         
     def is_parent(self, child:'Path') -> bool:
         """Check if this path is a parent or ancestor of a path"""
@@ -112,8 +111,7 @@ class Path(_Path):
 
     @cached_property
     def parent(self) -> 'Path':
-        from pathlib import PurePosixPath
-        return Path(PurePosixPath(self.path).parent)
+        return Path(self._pure.parent)
 
     @property
     def is_empty(self) -> bool:
