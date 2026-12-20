@@ -30,36 +30,35 @@ class _Path { public:
 
     }
 
-    static std::string _parse(py::object path_obj) {
+    static str _parse(pyobj path_obj) {
 
-        std::string fpath;
+        str fpath;
         
         // Duck-type extraction to inspect custom python types
         if (py::hasattr(path_obj, "path")) {
-            fpath = path_obj.attr("path").cast<std::string>();
+            fpath = path_obj.attr("path").cast<str>();
         
         } else if (py::hasattr(path_obj, "as_posix")) {
-            fpath = path_obj.attr("as_posix")().cast<std::string>();
+            fpath = path_obj.attr("as_posix")().cast<str>();
         
         } else {
-            fpath = py::str(path_obj).cast<std::string>();
+            fpath = py::str(path_obj).cast<str>();
         }
 
-        // Normalize path markers
-        std::replace(fpath.begin(), fpath.end(), '\\', '/');
-        while (fpath.find("//") != std::string::npos) {
-            fpath.replace(fpath.find("//"), 2, "/");
-        }
-        
-        // Match absolute pathing lookup
-        py::object os_path = import("os.path");
-        fpath = os_path.attr("abspath")(fpath).cast<std::string>();
-        std::replace(fpath.begin(), fpath.end(), '\\', '/'); // Clean path output again
+        if (fpath.empty())
+            fpath = ".";
+
+        fpath = fs::absolute(fpath)
+            .lexically_normal()
+            .generic_string();
+
+        if (fpath.size() >= 2 && fpath.compare(fpath.size() - 2, 2, "/.") == 0)
+            fpath.pop_back();
 
         // Handle trailing slash rules if targeting a directory
-        if (os_path.attr("isdir")(fpath).cast<bool>() && (fpath.empty() || fpath.back() != '/')) {
+        std::error_code ec;
+        if (fs::is_directory(fpath, ec) && (fpath.empty() || fpath.back() != '/'))
             fpath += '/';
-        }
 
         return fpath;
     }
