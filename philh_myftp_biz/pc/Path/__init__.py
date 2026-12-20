@@ -2,7 +2,7 @@
 
 from typing import Literal, Generator, TYPE_CHECKING, Any
 from functools import cached_property
-from dataclasses import dataclass
+from .helpers import PathPair
 from .lib import loc, _Path
 from ... import file
 
@@ -173,7 +173,6 @@ class Path(_Path):
 
     def copy(self, dst:'Path') -> None:
         from ...terminal import ProgressBar
-        from .helpers import PathPair
         from logger2 import Log
         from .. import relscan
 
@@ -409,17 +408,6 @@ class Path(_Path):
             return super().__getattribute__(name)
         
     #========================================================
-
-#========================================================
-
-@dataclass
-class PathPair:
-
-    src: Path|Any
-    dst: Path|Any
-
-    def __setattr__(self, key:str, value:Any) -> None:
-        self.__dict__[key] = Path(value)
 
 #========================================================
 

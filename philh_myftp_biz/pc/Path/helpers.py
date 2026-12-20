@@ -1,6 +1,6 @@
 # Copyright (c) 2026 Phil Hunt
 
-from typing import Generator, TYPE_CHECKING
+from typing import Generator, TYPE_CHECKING, Any
 from dataclasses import dataclass
 
 if TYPE_CHECKING:
@@ -12,6 +12,7 @@ __all__ = [
     "_mtime",
     "_set_access",
     "_visibility",
+    "PathPair",
 ]
 
 class _cd:
@@ -179,3 +180,13 @@ class _visibility:
         if self.path.exists:
             attrs = GetFileAttributes(str(self.path))
             return bool(attrs & FILE_ATTRIBUTE_HIDDEN)
+
+@dataclass
+class PathPair:
+
+    src: 'Path|Any'
+    dst: 'Path|Any'
+
+    def __setattr__(self, key:str, value:Any) -> None:
+        self.__dict__[key] = Path(value)
+
