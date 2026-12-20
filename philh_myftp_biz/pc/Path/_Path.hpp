@@ -13,11 +13,12 @@
 
 #include "remap.h"
 
-class _Path { public:
+class _Path : public fs::path { public:
 
     std::string path;
     std::string wpath;
-    fs::path _pure;
+
+    _Path(fs::path p) : _Path(py::cast(p)) {}
 
     _Path(py::object raw_path) {
 
@@ -27,7 +28,7 @@ class _Path { public:
         wpath = path;
         std::replace(wpath.begin(), wpath.end(), '/', '\\');
         
-        _pure = fs::path(path);
+        fs::path::operator=(fs::path(path));
 
     }
 
@@ -69,17 +70,22 @@ class _Path { public:
         return fpath;
     }
 
+    _Path operator/(const py::object& rhs) const {        
+        fs::path lhs(*this);
+        return _Path(lhs / _parse(rhs));
+    }
+
     std::string name() {
         if (is_file()) {
-            return _pure.stem().string();
+            return stem().string();
         } else if (is_dir()) {
-            return _pure.parent_path().filename().string();
+            return parent_path().filename().string();
         }
         return "";
     }
 
     std::string ext() {
-        std::string _ext = _pure.extension().string();
+        std::string _ext = extension().string();
         if (!_ext.empty() && _ext.front() == '.')
             _ext.erase(0, 1);
         std::transform(_ext.begin(), _ext.end(), _ext.begin(), ::tolower);
@@ -88,24 +94,24 @@ class _Path { public:
 
     bool exists() const {
         std::error_code ec;
-        return fs::exists(path, ec);
+        return fs::exists(*this, ec);
     }
 
     bool is_file() const {
         std::error_code ec;
-        return fs::is_regular_file(path, ec);
+        return fs::is_regular_file(*this, ec);
     }
 
     bool is_dir() const {
         if (!path.empty() && path.back() == '/')
             return true;
         std::error_code ec;
-        return fs::is_directory(path, ec);
+        return fs::is_directory(*this, ec);
     }
 
     optional<size_t> size() {
         if (is_file())
-            return fs::file_size(_pure);
+            return fs::file_size(*this);
         return nullopt;
     }
 

@@ -56,10 +56,11 @@ class Path(_Path):
     
     def is_child(self, parent:'Path') -> bool:
         """Check if this path is a child or descendant of a parent directory"""
-        try:
-            return self._pure.is_relative_to(str(parent))
-        except ValueError:
-            return False
+        from pathlib import PurePosixPath
+
+        p = PurePosixPath(parent.path)
+        s = PurePosixPath(self.path)
+        return s.is_relative_to(p)
         
     def is_parent(self, child:'Path') -> bool:
         """Check if this path is a parent or ancestor of a path"""
@@ -78,7 +79,7 @@ class Path(_Path):
         if self.is_file:
             raise TypeError("Parent path cannot be a file")
 
-        return Path(self.path + '/' + name)
+        return self / name
     
     def __format__(self, spec:str) -> str:
         return f'{self.path:{spec}}'
@@ -88,6 +89,9 @@ class Path(_Path):
         o = self._posix(o)
         return (self.path == o)
         
+    def __truediv__(self, rhs: Any) -> 'Path':
+        return Path(super().__truediv__(rhs))
+
     @property
     def fsize(self) -> str:
         from ...db import Size
@@ -96,10 +100,12 @@ class Path(_Path):
 
     @property
     def children(self) -> Generator['Path', None, None]:
+        from os import scandir
+        
         if self.is_file:
             raise TypeError('Cannot get children of a file')
         
-        return (Path(p) for p in self._pure.iterdir())
+        return (Path(p) for p in scandir(self.path))
 
     @property
     def descendants(self) -> Generator['Path', None, None]:
@@ -113,14 +119,15 @@ class Path(_Path):
             for name in dirs+files:
                 yield Path(join(root, name))
 
+    @cached_property
+    def parent(self) -> 'Path':
+        from pathlib import PurePosixPath
+        return Path(PurePosixPath(self.path).parent)
+
     @property
     def is_empty(self) -> bool:
         """Recursively check if the current directory contains any files"""
         return not any(i.is_file for i in self.descendants)
-
-    @cached_property
-    def parent(self) -> 'Path':
-        return Path(self._pure.parent)
 
     def sibling(self, item:str) -> 'Path':
         return self.parent.child(item)
