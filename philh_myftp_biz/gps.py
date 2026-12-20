@@ -5,23 +5,29 @@ __all__ = [
     "fetch",
 ]
 
-# @dead-code-ignore
-class Coordinate(list[int]):
-    
-    def __init__(self,
-        latitude: int,
-        longitude: int
-    ) -> None:
-        super().__init__((latitude, longitude))        
-        self.latitude = latitude
-        self.longitude = longitude
+class Coordinate(tuple[float, float]):
 
-    def __sub__(self, other):
+    def __new__(
+        cls,
+        latitude: float,
+        longitude: float
+    ) -> 'Coordinate':
+        return super().__new__(cls, (
+            latitude,
+            longitude
+        ))
+
+    @property
+    def latitude(self) -> float:
+        return self[0]
+
+    @property
+    def longitude(self) -> float:
+        return self[1]
+
+    def __sub__(self, other:'Coordinate'):
         from geopy.distance import geodesic
-        return geodesic(
-            tuple(self),
-            tuple(other)
-        )
+        return geodesic(self, other)
 
 # @dead-code-ignore
 def fetch(
