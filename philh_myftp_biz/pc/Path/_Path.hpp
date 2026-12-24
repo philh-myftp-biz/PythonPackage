@@ -11,6 +11,7 @@
 #include <vector>
 #include <sstream>
 
+#include "stru.h"
 #include "remap.h"
 
 class _Path : public fs::path { public:
@@ -18,17 +19,19 @@ class _Path : public fs::path { public:
     std::string path;
     std::string wpath;
 
-    _Path(fs::path p) : _Path(py::cast(p)) {}
+    void _init() {
+        wpath = stru::replace<str>(path, "/", "\\");
+        fs::path::operator=(fs::path(path));    
+    }
 
     _Path(py::object raw_path) {
-
         path = _parse(raw_path);
+        _init();
+    }
 
-        wpath = path;
-        std::replace(wpath.begin(), wpath.end(), '/', '\\');
-        
-        fs::path::operator=(fs::path(path));
-
+    _Path(fs::path fspath) {
+        path = fspath.lexically_normal().generic_string();
+        _init();
     }
 
     static str _parse(pyobj path_obj) {
