@@ -26,7 +26,7 @@ from .Thread import Thread, Sleeper, Watcher, Looper, Alive
 
 from .popen import Popen2, STDOUT, PIPE
 
-from .SysTask import rscan, Process
+from .psutil import rscan, Process
 
 from .pymod import PyModule
 

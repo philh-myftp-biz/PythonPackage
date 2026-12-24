@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Phil Hunt
 
 from ..functools import force_in_types
-from .SysTask import rscan, Process
+from .psutil import rscan, Process
 from ..pc.Path import Path
 
 __all__ = [
