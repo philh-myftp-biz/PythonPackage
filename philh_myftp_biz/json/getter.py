@@ -7,7 +7,6 @@ from ..num import is_int
 
 __all__ = [
     "SliceGetter",
-    "NULLSLICE",
 ]
 
 class SliceGetter(list[slice]):
