@@ -50,6 +50,14 @@ class Key[T]:
         if rvalue is not None:
             return hex.decode(rvalue) # pyright: ignore[reportReturnType]
         
+    @property
+    def exists(self):
+        return kr.get_password(**self._base_kw) is not None
+
+    def delete(self):
+        if self.exists:
+            kr.delete_password(**self._base_kw)
+
     def prompt(self, secure:bool) -> None:
         """Open GUI window asking for value"""
         from ..gui import Window, Widget
