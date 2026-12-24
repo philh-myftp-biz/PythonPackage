@@ -2,6 +2,7 @@
 
 from typing import Generator, TYPE_CHECKING, Any
 from dataclasses import dataclass
+from contextlib import chdir
 
 if TYPE_CHECKING:
     from ...time import TimeStamp
@@ -15,33 +16,16 @@ __all__ = [
     "PathPair",
 ]
 
-class _cd:
-
-    __via_with = False
-    
-    def __enter__(self) -> None:
-        self.__via_with = True
-
-    def __exit__(self, *_) -> None:
-        if self.__via_with:
-            self.back()
+class _cd(chdir):
 
     def __init__(self, path:'Path') -> None:
-        self._target = str(path)
+        super().__init__(str(path))
+        self.open = super().__enter__
+        self.back = super().__exit__
         self.open()
 
-    def open(self) -> None:
-        from os import getcwd, chdir
-
-        self._back = getcwd()
-
-        chdir(self._target)
-
-    __call__ = open
-
-    def back(self) -> None:
-        from os import chdir
-        chdir(self._back)
+    def __call__(self):
+        self.open()
 
 @dataclass
 class _mtime:
