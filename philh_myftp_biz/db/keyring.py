@@ -1,7 +1,5 @@
 # Copyright (c) 2026 Phil Hunt
 
-from dataclasses import dataclass
-
 __all__ = [
     "Ring",
     "Key",
@@ -24,12 +22,20 @@ class Ring:
     
     __getitem__ = Key
 
-@dataclass
 class Key[T]:
     """Wrapper for keyring"""
     
-    ring: Ring
-    name: str
+    def __init__(self,
+        ring: Ring,
+        name: str,
+    ):
+        from ..text.hex import encode
+        self.ring = ring
+        self.name = name
+        self._base_kw = {
+            'service_name': ring.name,
+            'username': encode(name),
+        }
 
     def save(self, value:T) -> None:
         """Save value to Key"""
@@ -37,8 +43,7 @@ class Key[T]:
         from ..text import hex
 
         set_password(
-            service_name = self.ring.name,
-            username = hex.encode(self.name),
+            **self._base_kw,
             password = hex.encode(value=value)            
         )
         
@@ -47,10 +52,7 @@ class Key[T]:
         from keyring import get_password
         from ..text import hex
 
-        rvalue: str | None = get_password(
-            service_name = self.ring.name,
-            username = hex.encode(self.name)
-        )
+        rvalue: str | None = get_password(**self._base_kw)
         
         try:
             return hex.decode(rvalue) # pyright: ignore[reportReturnType]
