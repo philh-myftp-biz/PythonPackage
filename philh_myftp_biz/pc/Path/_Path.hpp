@@ -16,8 +16,8 @@
 
 class _Path : public fs::path { public:
 
-    std::string path;
-    std::string wpath;
+    str path;
+    str wpath;
 
     void _init() {
         if (is_dir() && !path.empty() && path.back() != '/')
@@ -65,7 +65,7 @@ class _Path : public fs::path { public:
         }
     }
 
-    std::string name() {
+    str name() {
         if (is_file()) {
             return stem().string();
         } else if (is_dir()) {
@@ -74,8 +74,8 @@ class _Path : public fs::path { public:
         return "";
     }
 
-    std::string ext() {
-        std::string _ext = extension().string();
+    str ext() {
+        str _ext = extension().string();
         if (!_ext.empty() && _ext.front() == '.')
             _ext.erase(0, 1);
         std::transform(_ext.begin(), _ext.end(), _ext.begin(), ::tolower);
@@ -124,7 +124,7 @@ class _Path : public fs::path { public:
         return parts[i];        
     }
 
-    std::string __str__() const {
+    str __str__() const {
         return path;
     }
 

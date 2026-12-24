@@ -30,7 +30,7 @@ int nlen(py::object num) {
 // Get digit from number by index. e.g., get_digit(123, 0) -> 1
 // ========================================================
 int get_digit(long long num, int i) {
-    std::string s = std::to_string(num);
+    str s = std::to_string(num);
     
     // Handle Python-style negative indexing safely
     if (i < 0) {

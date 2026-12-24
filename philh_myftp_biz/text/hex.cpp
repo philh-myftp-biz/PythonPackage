@@ -10,12 +10,12 @@
 #include "remap.h"
 
 // Convert any pickleable Python object into a hex string
-std::string encode(const py::object& value) {
+str encode(const py::object& value) {
     // Call dill.dumps(value) to get bytes object
     py::bytes py_bytes = import("dill").attr("dumps")(value);
     
-    // Convert Python bytes to C++ std::string
-    std::string binary_str = py_bytes;
+    // Convert Python bytes to C++ str
+    str binary_str = py_bytes;
     
     std::ostringstream oss;
     oss << std::hex << std::setfill('0');
@@ -26,19 +26,19 @@ std::string encode(const py::object& value) {
 }
 
 // Convert hexadecimal string back into the original Python value
-py::object decode(const std::string& value) {
+py::object decode(const str& value) {
     if (value.length() % 2 != 0) {
         throw std::invalid_argument("Hex string must have an even length");
     }
 
     // Convert hex string to raw binary string data
-    std::string bytes;
+    str bytes;
     bytes.reserve(value.length() / 2);
     
     try {
         for (size_t i = 0; i < value.length(); i += 2) {
-            std::string byte_string = value.substr(i, 2);
-            // FIX: std::stoi correctly reads the std::string slice
+            str byte_string = value.substr(i, 2);
+            // FIX: std::stoi correctly reads the str slice
             char byte = static_cast<char>(std::stoi(byte_string, nullptr, 16));
             bytes.push_back(byte);
         }
@@ -52,7 +52,7 @@ py::object decode(const std::string& value) {
 }
 
 // Check if string is a structurally valid hexadecimal dump
-bool valid(const std::string& string) {
+bool valid(const str& string) {
     // FIX: Check length and characters safely. 
     // Never call dill.loads on untrusted data just to check validation!
     if (string.empty() || string.length() % 2 != 0) {

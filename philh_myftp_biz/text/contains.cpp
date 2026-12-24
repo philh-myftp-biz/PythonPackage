@@ -10,7 +10,7 @@
 #include "remap.h"
 
 // Helper function to lowercase a string
-std::string to_lower(std::string s) {
+str to_lower(str s) {
     std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c) {
         return std::tolower(c);
     });
@@ -19,19 +19,19 @@ std::string to_lower(std::string s) {
 
 // Check if string contains ANY of the values
 bool any(
-    std::string str, 
-    vector<std::string> values, 
+    str s, 
+    vector<str> values, 
     bool case_sensitive = false
 ) {
     if (!case_sensitive) {
-        str = to_lower(str);
+        s = to_lower(s);
         for (auto& v : values) {
             v = to_lower(v);
         }
     }
 
     for (const auto& v : values) {
-        if (str.find(v) != std::string::npos) {
+        if (s.find(v) != str::npos) {
             return true;
         }
     }
@@ -40,19 +40,19 @@ bool any(
 
 // Check if string contains ALL of the values
 bool all(
-    std::string str, 
-    vector<std::string> values, 
+    str s, 
+    vector<str> values, 
     bool case_sensitive = false
 ) {
     if (!case_sensitive) {
-        str = to_lower(str);
+        s = to_lower(s);
         for (auto& v : values) {
             v = to_lower(v);
         }
     }
 
     for (const auto& v : values) {
-        if (str.find(v) == std::string::npos) {
+        if (s.find(v) == str::npos) {
             return false;
         }
     }

@@ -12,9 +12,9 @@
 
 class _IP { public:
 
-    std::string LAN() {
+    str LAN() {
 
-        vector<std::string> addrs = gmlc::netif::getInterfaceAddressesV4();
+        vector<str> addrs = gmlc::netif::getInterfaceAddressesV4();
 
         if (addrs.empty()) return "";
 
@@ -27,7 +27,7 @@ class _IP { public:
         return "";
     }
 
-    std::string WAN() {
+    str WAN() {
         
         httplib::Client cli("http://api.ipify.org");
 

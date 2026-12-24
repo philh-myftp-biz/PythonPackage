@@ -14,16 +14,16 @@
 
 class FirewallException { public:
 
-    std::string name;
+    str name;
 
-    FirewallException(const std::string& name) {
+    FirewallException(const str& name) {
         this->name = name;
     }
 
-    static std::string _run(const std::string& args) {
+    static str _run(const str& args) {
         #ifdef WINDOWS
             std::array<char, 256> buffer;
-            std::string output;
+            str output;
 
             // Use _popen and _pclose on Windows to capture process output
             std::unique_ptr<FILE, decltype(&_pclose)> pipe(_popen(args.c_str(), "r"), _pclose);
@@ -40,20 +40,20 @@ class FirewallException { public:
         return "";
     }
 
-    std::string repr() const {
+    str repr() const {
         return "FirewallException(" + name + ")";
     }
 
     bool exists() {
-        std::string outp = _run("netsh advfirewall firewall show rule name=\"" + name + "\"");
-        return outp.find("No rules match the specified criteria.") == std::string::npos;
+        str outp = _run("netsh advfirewall firewall show rule name=\"" + name + "\"");
+        return outp.find("No rules match the specified criteria.") == str::npos;
     }
 
     void delete_rule() {
         _run("netsh advfirewall firewall delete rule name=\"" + name + "\"");
     }
 
-    void set(int port, const std::string& dir = "in") {
+    void set(int port, const str& dir = "in") {
         
         if (exists()) delete_rule();
 

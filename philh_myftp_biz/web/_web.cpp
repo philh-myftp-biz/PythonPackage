@@ -10,7 +10,7 @@
 PYBIND11_MODULE(_web, m) {
 
     py::class_<FirewallException>(m, "FirewallException")
-        .def(py::init<const std::string&>(), py::arg("name"))
+        .def(py::init<const str&>(), py::arg("name"))
         .def("__repr__", &FirewallException::repr)            
         .def("delete", &FirewallException::delete_rule)
         .def_property_readonly("exists", &FirewallException::exists)
