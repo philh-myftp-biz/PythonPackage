@@ -1,5 +1,8 @@
 # Copyright (c) 2026 Phil Hunt
 
+from ..text import hex
+import keyring as kr
+
 __all__ = [
     "Ring",
     "Key",
@@ -10,8 +13,6 @@ class Ring:
     """Wrapper for keyring"""
     
     def __init__(self, name:str) -> None:
-        from ..text import hex
-
         self.rname = name
         self.name: str = 'philh.myftp.biz/' + hex.encode(name)
 
@@ -29,30 +30,24 @@ class Key[T]:
         ring: Ring,
         name: str,
     ):
-        from ..text.hex import encode
         self.ring = ring
         self.name = name
         self._base_kw = {
             'service_name': ring.name,
-            'username': encode(name),
+            'username': hex.encode(name),
         }
 
     def save(self, value:T) -> None:
         """Save value to Key"""
-        from keyring import set_password
-        from ..text import hex
-
-        set_password(
+        kr.set_password(
             **self._base_kw,
             password = hex.encode(value=value)            
         )
         
     def read(self) -> None | T:
         """Read value from key"""
-        from keyring import get_password
-        from ..text import hex
 
-        rvalue: str | None = get_password(**self._base_kw)
+        rvalue: str | None = kr.get_password(**self._base_kw)
         
         try:
             return hex.decode(rvalue) # pyright: ignore[reportReturnType]
