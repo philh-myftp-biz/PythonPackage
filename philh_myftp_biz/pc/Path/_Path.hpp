@@ -43,8 +43,11 @@ class _Path : public fs::path { public:
             .generic_string();        
     }
 
-    _Path operator/(const pyobj& rhs) const {
-        return _Path(fs::path(*this) / _parse(rhs));
+    _Path operator/(const pyobj& rhs_) const {
+        str rhs = _parse(rhs_);
+        if (!rhs.empty() && rhs.front() == '/')
+            rhs = rhs.substr(1);
+        return _Path(fs::path(*this) / rhs);
     }
 
     template <typename Iter>
