@@ -14,7 +14,6 @@ __all__ = [
     "stderr",
     "ProgressBar",
     "Args",
-    "KIC",
     "Log",
     "_cls_hex",
     "_cls_cmd",
@@ -40,7 +39,6 @@ from sys import stdout, stderr
 
 from .ProgressBar import ProgressBar
 from .Args import Args
-from .KIC import KIC
 from logger2 import Log
 
 #========================================================
