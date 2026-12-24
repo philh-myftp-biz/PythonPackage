@@ -79,7 +79,7 @@ class Service(Path, Device):
 
                 return p
 
-        raise FileNotFoundError(f'{self.path}{name}.*')
+        raise FileNotFoundError(f'{self.path}/{name}.*')
 
     def _run(self, name:str) -> 'RunHidden':
         from ..process import RunHidden
