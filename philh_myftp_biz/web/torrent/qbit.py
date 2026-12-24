@@ -7,13 +7,7 @@ from logger2 import Log
 from ...array import SortFunc, FilterFunc
 from ...json import List
 
-from qbittorrentapi.log import LogAPIMixIn
-from qbittorrentapi.sync import SyncAPIMixIn
-from qbittorrentapi.transfer import TransferAPIMixIn
-from qbittorrentapi.torrents import TorrentsAPIMixIn
-from qbittorrentapi.torrentcreator import TorrentCreatorAPIMixIn
-from qbittorrentapi.rss import RSSAPIMixIn
-from qbittorrentapi.search import SearchAPIMixIn
+from qbittorrentapi.client import Client
 
 if TYPE_CHECKING:
     from .torrent import Torrent
@@ -23,15 +17,7 @@ __all__ = [
 ]
 
 @singleton
-class qBitTorrent(
-    LogAPIMixIn,
-    SyncAPIMixIn,
-    TransferAPIMixIn,
-    TorrentsAPIMixIn,
-    TorrentCreatorAPIMixIn,
-    RSSAPIMixIn,
-    SearchAPIMixIn
-):
+class qBitTorrent(Client):
 
     @Log.on_call
     def connect(self,
