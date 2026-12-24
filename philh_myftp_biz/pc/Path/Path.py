@@ -37,12 +37,12 @@ class Path(_Path):
 
     @property
     def ctime(self):
-        from ...time import from_stamp
+        from ...time import TimeStamp
         from os import path
 
         stamp = path.getctime(self.path)
 
-        return from_stamp(stamp)
+        return TimeStamp(stamp)
 
     @cached_property
     def cd(self) -> '_cd':

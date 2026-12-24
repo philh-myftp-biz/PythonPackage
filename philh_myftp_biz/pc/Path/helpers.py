@@ -4,7 +4,7 @@ from typing import Generator, TYPE_CHECKING, Any
 from dataclasses import dataclass
 
 if TYPE_CHECKING:
-    from ...time import from_stamp
+    from ...time import TimeStamp
     from . import Path
 
 __all__ = [
@@ -49,7 +49,7 @@ class _mtime:
     path: 'Path'
 
     def set(self,
-        mtime: 'int|from_stamp' = None
+        mtime: 'int|TimeStamp' = None
     ) -> None:
         from ...time import now
         from os import utime
@@ -64,10 +64,10 @@ class _mtime:
 
     @property
     def current(self):
-        from ...time import from_stamp
+        from ...time import TimeStamp
         from os import path
 
-        return from_stamp(
+        return TimeStamp(
             path.getmtime( str(self.path) )
         )
     
