@@ -1,7 +1,5 @@
 # Copyright (c) 2026 Phil Hunt
 
-from os import environ
-
 __all__ = [
     "AccessErrors",
     "rscan",
@@ -9,13 +7,8 @@ __all__ = [
     "Process",
 ]
 
-if environ.get('STUBGEN'):
-    NoSuchProcess = object
-    AccessDenied = object
-    _Process = object
-else:
-    from psutil import process_iter, NoSuchProcess, AccessDenied
-    from psutil import Process as _Process
+from psutil import process_iter, NoSuchProcess, AccessDenied
+from psutil import Process as _Process
 
 from functools import cached_property
 from typing import TYPE_CHECKING
