@@ -46,13 +46,9 @@ class Key[T]:
         
     def read(self) -> None | T:
         """Read value from key"""
-
         rvalue: str | None = kr.get_password(**self._base_kw)
-        
-        try:
+        if rvalue is not None:
             return hex.decode(rvalue) # pyright: ignore[reportReturnType]
-        except TypeError:
-            return None
         
     def prompt(self, secure:bool) -> None:
         """Open GUI window asking for value"""
