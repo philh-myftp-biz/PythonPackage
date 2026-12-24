@@ -3,6 +3,7 @@
 from ..pc.hardware import Device, HealthStatus as HS
 from functools import cached_property
 from typing import TYPE_CHECKING
+from ..db.keyring import Ring
 from ..pc import Path
 
 if TYPE_CHECKING:
@@ -12,6 +13,8 @@ __all__ = [
     "ServiceDisabledError",
     "Service",
 ]
+
+_lock_ring = Ring("philh_myftp_biz/Service/locks")
 
 class ServiceDisabledError(Exception):
 
@@ -46,7 +49,7 @@ class Service(Path, Device):
 
         self.args = stringify(args)
 
-        self._lockfile = self.child('__pycache__/lock.ini')
+        self._lock = _lock_ring.Key(self.path)
 
         #==============================
 
@@ -139,15 +142,14 @@ class Service(Path, Device):
 
     @property
     def enabled(self) -> bool:
-        return ((not self._lockfile.exists) and self.exists)
+        return self.exists and not self._lock.exists
 
     def enable(self) -> None:
         from logger2 import Log
 
         Log.VERB(f"Enabling Service: {self.path=}")
 
-        # delete the lockfile
-        self._lockfile.delete()
+        self._lock.delete()
 
     def disable(self,
         stop: bool = True
@@ -156,10 +158,7 @@ class Service(Path, Device):
 
         Log.VERB(f"Disabling Service: {self.path=}")
 
-        self._lockfile.parent.mkdir()
-
-        # Create the lock file
-        self._lockfile.open('w')
+        self._lock.save(1)
         
         if stop:
             self.stop()
