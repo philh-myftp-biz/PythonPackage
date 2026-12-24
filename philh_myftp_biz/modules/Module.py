@@ -39,7 +39,6 @@ class Module(Path, Device):
     def __init__(self,
         module: 'str | Path'
     ) -> None:
-        from ..process import SubVenv
         from ..file import YAML
 
         Path.__init__(self, module)
@@ -61,13 +60,6 @@ class Module(Path, Device):
 
         #====================================================
 
-        _py = self.child('/.venv/')
-
-        if _py.exists:
-            self.venv = SubVenv(_py)
-        else:
-            self.venv = None
-
     @cached_property
     def Name(self) -> str:
         return self.path
@@ -86,16 +78,11 @@ class Module(Path, Device):
         largs: list[str] = list(args)
         largs[0] = str(file)
 
-        self.venv and self.venv.enable()
-
-        try:
-            return func(
-                *largs, 
-                terminal = None,
-                dir = self
-            )
-        finally:
-            self.venv and self.venv.disable()
+        return func(
+            *largs, 
+            terminal = None,
+            dir = self
+        )
 
     def run(self, *args:str) -> 'SubProcess':
         """Execute a new Process and wait for it to finish"""
@@ -162,11 +149,10 @@ class Module(Path, Device):
     ) -> None:
         """Automatically install all dependencies"""
         from subprocess import run, PIPE as std
-        from sys import executable as exe
+        from sys import executable
         from shlex import split
 
         if show: std = None
-        if self.venv: exe = self.venv.exe.path
 
         self.repo and self.repo.update_submodules(force=True)
 
@@ -174,7 +160,7 @@ class Module(Path, Device):
         for pkg in self.packages:
             run(
                 args = [
-                    exe, '-m', 'pip',
+                    executable, '-m', 'pip',
                     'install', *split(pkg),
                     '--user',
                     '--no-warn-script-location', 
