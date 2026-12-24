@@ -1,9 +1,12 @@
 # Copyright (c) 2026 Phil Hunt
 
 from ..pc.hardware import Device, HealthStatus as HS
+from json.decoder import JSONDecodeError
 from functools import cached_property
 from typing import TYPE_CHECKING
 from ..db.keyring import Ring
+from ..pc.Path.lib import loc
+from logger2 import Log
 from ..pc import Path
 
 if TYPE_CHECKING:
@@ -98,7 +101,6 @@ class Service(Path, Device):
         force: bool = False    
     ) -> None:
         """Start the Service"""
-        from logger2 import Log
 
         Log.VERB(f"Starting Service: {self.path}")
 
@@ -115,7 +117,6 @@ class Service(Path, Device):
     @property
     def running(self) -> bool:
         """Service is running"""
-        from json.decoder import JSONDecodeError
 
         if self.pymod.exists:
             return True
@@ -133,7 +134,6 @@ class Service(Path, Device):
     
     def stop(self) -> None:
         """Stop the Service"""
-        from logger2 import Log
 
         Log.VERB(f"Stopping Service: {self.path}")
 
@@ -145,7 +145,6 @@ class Service(Path, Device):
         return self.exists and not self._lock.exists
 
     def enable(self) -> None:
-        from logger2 import Log
 
         Log.VERB(f"Enabling Service: {self.path=}")
 
@@ -154,7 +153,6 @@ class Service(Path, Device):
     def disable(self,
         stop: bool = True
     ) -> None:
-        from logger2 import Log
 
         Log.VERB(f"Disabling Service: {self.path=}")
 
@@ -165,7 +163,6 @@ class Service(Path, Device):
 
     @cached_property
     def logfile(self) -> None | Path:
-        from ..pc.Path.lib import loc
 
         path = loc.temp.child('philh_myftp_biz.log')
 
