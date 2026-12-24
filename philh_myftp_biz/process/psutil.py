@@ -10,8 +10,9 @@ __all__ = [
 from psutil import process_iter, NoSuchProcess, AccessDenied
 from psutil import Process as _Process
 
+from typing import TYPE_CHECKING, Iterable
 from functools import cached_property
-from typing import TYPE_CHECKING
+from fnmatch import fnmatch
 
 if TYPE_CHECKING:
     from cpulimiter import CpuLimiter
@@ -37,6 +38,13 @@ cpu_limiter: 'CpuLimiter' = None
 class Process(_Process):
 
     _cpu_limit = 100
+
+    @staticmethod
+    def from_name(pat:str) -> Iterable['Process']:
+        return filter(
+            lambda p: fnmatch((p.info.get("name") or ""), pat),
+            rscan(attrs=["name"])
+        )
 
     @property
     def is_mutable(self) -> bool:
