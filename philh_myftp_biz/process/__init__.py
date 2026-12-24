@@ -14,7 +14,6 @@ __all__ = [
     "Alive",
     "rscan",
     "Process",
-    "SysTask",
     "PyModule",
     "Popen2",
     "STDOUT",
@@ -25,9 +24,9 @@ from .SubProcess import SubProcess, Run, RunHidden, Start, StartHidden, Terminal
 
 from .Thread import Thread, Sleeper, Watcher, Looper, Alive
 
-from .SysTask import rscan, Process, SysTask
-
 from .popen import Popen2, STDOUT, PIPE
+
+from .SysTask import rscan, Process
 
 from .pymod import PyModule
 

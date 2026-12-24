@@ -7,7 +7,6 @@ __all__ = [
     "rscan",
     "cpu_limiter",
     "Process",
-    "SysTask",
 ]
 
 if environ.get('STUBGEN'):
@@ -108,85 +107,4 @@ class Process(_Process):
                 pid = self.pid,
                 limit_percentage = percent
             )
-
-class SysTask:
-    """
-    System Task
-
-    Wrapper for psutil.Process
-    """
-
-    pid = None
-    """Process ID"""
-
-    name = None
-    """Process Name"""
-    
-    pat = None
-    """Process Name [Wildcard]"""
-
-    def __init__(self,
-        id: str | int
-    ) -> None:
-        
-        self.id = id
-
-        if isinstance(id, int):
-            self.pid = id
-
-        elif '*' in id:
-            self.pat = id.lower()
-        
-        else:                
-            self.name = id.lower()
-
-    @property
-    def _main(self) -> Process|None:
-        from fnmatch import fnmatch
-
-        if self.pid:
-            try:
-                return Process(self.pid)
-            except AccessErrors:
-                pass
-
-        else:
-            for proc in rscan():
-
-                pname = proc.name().lower()
-
-                if self.name and (self.name == pname):
-                    return Process(proc.pid)
-                elif self.pat and fnmatch(pname, self.pat):
-                    return Process(proc.pid)
-
-    @property
-    def procs(self) -> list[Process]:
-
-        _procs: list[Process] = []
-
-        if (main := self._main):
-            _procs = [main, *main.descendants]
-
-        return list(filter(
-            lambda p: p.is_running(),
-            _procs
-        ))
-
-    def stop(self) -> None:
-        for p in reversed(self.procs):
-            p.terminate()
-
-    def wait(self) -> None:
-        while self.exists:
-            self.procs[0].wait()
-
-    @property
-    def exists(self) -> bool:
-        return len(self.procs) > 0
-    
-    @property
-    def PIDs(self) -> list[int]:
-        return [p.pid for p in self.procs]
-
 

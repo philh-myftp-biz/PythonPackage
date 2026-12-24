@@ -49,7 +49,7 @@ class Driver:
         from selenium.webdriver import FirefoxOptions, Firefox
         from selenium.webdriver.firefox.options import Options
         from ..functools import attr
-        from ..process import SysTask
+        from ..process import Process
         from logger2 import Log
         from time import sleep
 
@@ -92,7 +92,7 @@ class Driver:
                 Log.WARN('Retrying in 3 seconds ...', exc_info=True)
                 sleep(3)
 
-        self.Task = SysTask(self._drvr.service.process.pid)
+        self.Task = Process(self._drvr.service.process.pid)
 
         # Set Timeouts
         self._drvr.implicitly_wait(timeout)

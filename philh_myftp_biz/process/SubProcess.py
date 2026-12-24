@@ -71,7 +71,6 @@ class SubProcess:
         dir: 'Path|None' = None
     ) -> None:
         from ..array import stringify
-        from .SysTask import SysTask
         from .popen import Popen2
         from logger2 import Log
         from ..pc import Path
