@@ -5,7 +5,6 @@ from typing import Callable, Any
 
 __all__ = [
     "Thread",
-    "MProcess",
     "Sleeper",
     "Watcher",
     "Looper",
@@ -17,25 +16,21 @@ class Thread[T]:
 
     result: T
 
-    @property
-    def _Builder(self):
-        from threading import Thread
-        return Thread
-
     def __init__(self,
         func: Callable[..., T],
         *args: str,
         **kwargs: str
     ) -> None: 
+        from threading import Thread as _Thread
 
-        self._Builder.run = lambda s: setattr(
+        _Thread.run = lambda s: setattr(
             self, 
             'result', 
             s._target(*s._args, **s._kwargs)
         )
 
         # Create new thread
-        self.p = self._Builder(
+        self.p = _Thread(
             target = func,
             kwargs = kwargs,
             args = args
@@ -66,13 +61,6 @@ class Thread[T]:
             
             elif to.timed_out:
                 return default
-
-class MProcess[T](Thread[T]):
-
-    @property
-    def _Builder(self):
-        from multiprocessing import Process
-        return Process
 
 class Sleeper(Thread[None]):
     """Call a function before exiting after main thread has ended"""

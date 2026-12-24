@@ -8,7 +8,6 @@ __all__ = [
     "StartHidden",
     "TerminalMap",
     "Thread",
-    "MProcess",
     "Sleeper",
     "Watcher",
     "Looper",
@@ -25,7 +24,7 @@ __all__ = [
 
 from .SubProcess import SubProcess, Run, RunHidden, Start, StartHidden, TerminalMap
 
-from .Thread import Thread, MProcess, Sleeper, Watcher, Looper, Alive
+from .Thread import Thread, Sleeper, Watcher, Looper, Alive
 
 from .SysTask import rscan, Process, SysTask
 
