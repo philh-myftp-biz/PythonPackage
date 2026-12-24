@@ -32,26 +32,14 @@ class _Path : public fs::path { public:
     }
 
     static str _parse(pyobj path_obj) {
-
-        str fpath;
-        
-        // Duck-type extraction to inspect custom python types
-        if (py::hasattr(path_obj, "path")) {
-            fpath = path_obj.attr("path").cast<str>();
-        
-        } else if (py::hasattr(path_obj, "as_posix")) {
-            fpath = path_obj.attr("as_posix")().cast<str>();
-        
-        } else {
-            fpath = py::str(path_obj).cast<str>();
-        }
-
-        return fpath;    
+        str path_str = py::str(path_obj).cast<str>();
+        return fs::path(path_str)
+            .lexically_normal()
+            .generic_string();        
     }
 
-    _Path operator/(const py::object& rhs) const {        
-        fs::path lhs(*this);
-        return _Path(lhs / _parse(rhs));
+    _Path operator/(const pyobj& rhs) const {
+        return _Path(fs::path(*this) / _parse(rhs));
     }
 
     template <typename Iter>
