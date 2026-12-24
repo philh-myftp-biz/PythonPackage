@@ -156,10 +156,10 @@ class Service(Path, Device):
 
         Log.VERB(f"Disabling Service: {self.path=}")
 
-        self._lock.save(1)
-        
-        if stop:
-            self.stop()
+        if self.enabled:
+            self._lock.save(1)
+            if stop:
+                self.stop()
 
     @cached_property
     def logfile(self) -> None | Path:
