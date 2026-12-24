@@ -24,7 +24,7 @@ class Thread[T]:
         from threading import Thread as _Thread
 
         _Thread.run = lambda s: setattr(
-            self, 
+            s, 
             'result', 
             s._target(*s._args, **s._kwargs)
         )
