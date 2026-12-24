@@ -6,7 +6,6 @@ from ..pc.Path import Path
 
 __all__ = [
     "PyModule",
-    "modscan",
 ]
 
 class PyModule(SysTask):
@@ -25,14 +24,4 @@ class PyModule(SysTask):
         for proc in rscan():
             if (proc.cwd == self.cwd) and is_sublist(sublist, proc.cmdline):
                 return proc
-
-def modscan():
-    for proc in rscan():
-
-        if (proc.name() == 'python.exe') and ('-m' in proc.cmdline):
-
-            name = proc.cmdline[ proc.cmdline.index('-m') + 1 ]
-            mdir = proc.cwd.child(name)
-
-            yield PyModule(mdir)
 
