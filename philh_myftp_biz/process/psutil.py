@@ -20,11 +20,13 @@ if TYPE_CHECKING:
 AccessErrors: tuple[Exception, ...] = (AccessDenied, NoSuchProcess)
 
 def rscan(
-    mutable: bool = False
+    mutable: bool = False,
+    attrs: list[str] = [],
 ):
-    for proc in process_iter():
+    for proc in process_iter(attrs=attrs):
         try:
             p = Process(proc.pid)
+            p.info = proc.info
             if (not mutable) or p.is_mutable:
                 yield p
         except AccessErrors:
