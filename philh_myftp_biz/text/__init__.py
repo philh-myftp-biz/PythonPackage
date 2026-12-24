@@ -8,8 +8,6 @@ if not environ.get('STUBGEN'):
     from . import contains, hex
     from .regex import Pattern
     from .uio import UnconsumingIO
-    from ..json.getter import SliceGetter # TODO: Deprecated
-    to_slice = SliceGetter.from_string
 
 __all__ = [
     "like",
@@ -23,7 +21,6 @@ __all__ = [
     "random",
     "similarity",
     "abbr",
-    "to_slice",
 ]
 
 def split(
