@@ -20,6 +20,8 @@ class _Path : public fs::path { public:
     std::string wpath;
 
     void _init() {
+        if (!path.empty() && path.back() != '/')
+            path.push_back('/');
         wpath = stru::replace<str>(path, "/", "\\");
         fs::path::operator=(fs::path(path));    
     }
