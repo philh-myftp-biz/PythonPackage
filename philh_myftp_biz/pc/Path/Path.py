@@ -81,7 +81,6 @@ class Path(_Path):
 
     def __eq__(self, other:object) -> bool:
         o = self._parse(other)
-        o = self._posix(o)
         return (self.path == o)
         
     def __truediv__(self, rhs: Any) -> 'Path':

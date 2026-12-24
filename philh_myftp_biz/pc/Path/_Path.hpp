@@ -23,7 +23,6 @@ class _Path : public fs::path { public:
     _Path(py::object raw_path) {
 
         path = _parse(raw_path);
-        path = _posix(path);
 
         wpath = path;
         std::replace(wpath.begin(), wpath.end(), '/', '\\');
@@ -48,26 +47,6 @@ class _Path : public fs::path { public:
         }
 
         return fpath;    
-    }
-
-    static str _posix(str fpath) {
-
-        if (fpath.empty())
-            fpath = ".";
-
-        fpath = fs::absolute(fpath)
-            .lexically_normal()
-            .generic_string();
-
-        if (fpath.size() >= 2 && fpath.compare(fpath.size() - 2, 2, "/.") == 0)
-            fpath.pop_back();
-
-        // Handle trailing slash rules if targeting a directory
-        std::error_code ec;
-        if (fs::is_directory(fpath, ec) && (fpath.empty() || fpath.back() != '/'))
-            fpath += '/';
-
-        return fpath;
     }
 
     _Path operator/(const py::object& rhs) const {        

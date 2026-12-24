@@ -15,7 +15,6 @@ PYBIND11_MODULE(lib, m) {
     py::class_<_Path>(m, "_Path")
         .def(py::init<py::object>())
         .def_static("_parse", &_Path::_parse)
-        .def_static("_posix", &_Path::_posix)
         .def("seg", &_Path::seg, 
             py::arg("i") = -1,
             "seg(self, i: int = -1) -> str\n"
