@@ -13,16 +13,16 @@
 // Helper Function: nlen
 // If num is float|int, returns int(num). If num is Iterable, returns len(num).
 // ========================================================
-int nlen(py::object num) {
+int64_t nlen(py::object num) {
 
     if (py::isinstance<py::int_>(num))
-        return num.cast<int>();
+        return num.cast<int64_t>();
     
     if (py::isinstance<py::float_>(num))
-        return static_cast<int>(num.cast<double>());
+        return static_cast<int64_t>(num.cast<double>());
     
     // Fallback: assume it's an iterable and return its length
-    return static_cast<int>(py::len(num));
+    return static_cast<int64_t>(py::len(num));
 }
 
 // ========================================================
