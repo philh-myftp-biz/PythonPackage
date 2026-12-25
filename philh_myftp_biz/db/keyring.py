@@ -58,19 +58,3 @@ class Key[T]:
         if self.exists:
             kr.delete_password(**self._base_kw)
 
-    def prompt(self, secure:bool) -> None:
-        """Open GUI window asking for value"""
-        from ..gui import Window, Widget
-
-        gui = Window()
-        gui.title = 'Keyring Prompt'
-
-        page = gui.Page()
-        page += Widget.Text(f'Ring: {self.ring.rname}')
-        page += Widget.Text(f'Key: {self.name}')
-        page += Widget.Input(self.name, key=self, secure=secure)
-        page += Widget.Button('Save', gui.close)
-
-        gui.page = page
-
-        gui.run()
