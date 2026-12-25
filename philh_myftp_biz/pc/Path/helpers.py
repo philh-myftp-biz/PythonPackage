@@ -172,5 +172,8 @@ class PathPair:
     dst: 'Path|Any'
 
     def __setattr__(self, key:str, value:Any) -> None:
-        self.__dict__[key] = Path(value)
+        from .Path import Path
+        if not isinstance(value, Path):
+            value = Path(value)
+        self.__dict__[key] = value
 
