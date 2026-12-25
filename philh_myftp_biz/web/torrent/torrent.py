@@ -2,6 +2,7 @@
 
 from qbittorrentapi.exceptions import NotFound404Error as TorrentNotFoundError
 from ...functools.cache.prop import cached_property
+from ...functools.tenacity import fallback
 from typing import TYPE_CHECKING, Literal
 from .qbit import qBitTorrent as qbit
 from ...time._time import TimeStamp
@@ -104,14 +105,17 @@ class Torrent:
     #===================================================
 
     @cached_property
+    @fallback((TorrentNotFoundError), "")
     def name(self) -> str:
         return self.raw.name.strip('\n')
 
     @cached_property
+    @fallback((TorrentNotFoundError), -1)
     def seeders(self) -> int:
         return self.raw.num_complete
     
     @cached_property
+    @fallback((TorrentNotFoundError), -1)
     def leechers(self) -> int:
         return self.raw.num_incomplete
 
