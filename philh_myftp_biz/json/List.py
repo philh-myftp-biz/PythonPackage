@@ -55,6 +55,9 @@ class List[V](Collection[V, list[V]]):
             data[func(item)] = item
         self.data = list(data.values())
 
+    def insert(self, i:int, obj:V):
+        self.data.insert(i, obj)
+
     #=======================================
 
     def __iadd__(self, value:V) -> Self:
