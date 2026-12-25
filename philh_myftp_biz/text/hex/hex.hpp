@@ -29,6 +29,10 @@ namespace hex {
         return oss.str();
     }
 
+    str encode(const str& value) {
+        return encode(py::str(value));
+    }
+
     // Convert hexadecimal string back into the original Python value
     py::object decode(const str& value) {
         if (value.length() % 2 != 0)

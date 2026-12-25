@@ -7,7 +7,7 @@
 
 PYBIND11_MODULE(lib, m) {
 
-    m.def("encode", &hex::encode, 
+    m.def("encode", py::overload_cast<pyobj>(&hex::encode),
         "Convert any pickleable object into a string",
         py::arg("value")
     );
