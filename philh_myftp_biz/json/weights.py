@@ -1,6 +1,7 @@
 # Copyright (c) 2026 Phil Hunt
 
 from frozendict import deepfreeze
+from typing import Any
 
 __all__ = [
     "Weights",
@@ -30,20 +31,26 @@ class Weights:
     def __init__(self, **controls) -> None:
         self.controls = deepfreeze(controls)
 
+    def check(self, key: str, sample: Any) -> tuple[bool, str, str]:
+
+        control = self.controls[key]
+        
+        valid = getattr(self, key) (
+            sample = sample,
+            control = control,
+        )
+
+        return valid, sample, control
+
     def __call__(self, **samples) -> bool:
         from logger2 import Log
 
         logm: str = 'Weighing Samples:'
         valid = True
 
-        for key, control in self.controls.items():
+        for key in self.controls.keys():
 
-            sample = samples[key]
-
-            _valid = getattr(self, key)(
-                sample = sample,
-                control = control
-            )
+            _valid, sample, control = self.check(key, samples[key])
 
             valid &= _valid
 
