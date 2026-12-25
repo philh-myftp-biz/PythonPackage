@@ -29,6 +29,10 @@ class Collection[T, STRUCT]:
             self.data = deepcopy(self.cls(t))
 
     #=======================================
+
+    def save(self, data: T):
+        self.data = data
+        self.flush()
     
     def clear(self) -> None:
         self.data = self.cls()
