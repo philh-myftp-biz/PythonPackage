@@ -69,7 +69,7 @@ class _Path : public fs::path { public:
         if (is_file()) {
             return stem().string();
         } else if (is_dir()) {
-            return parent_path().filename().string();
+            return filename().string();
         }
         return "";
     }
