@@ -21,6 +21,7 @@ __all__ = [
     "SupportsStr",
     "SupportsJSON",
     "retryfunc",
+    "fallback",
     "is_iterable",
     "single_use",
     "loc",
@@ -36,7 +37,7 @@ from .paths import cpath, spath
 from .cache import TransitoryCache, cached_property, clear_cache, diskcache
 from .force_types import force_in_types, force_out_type
 from .supports import SupportsInt, SupportsFloat, SupportsBytes, SupportsStr, SupportsJSON
-from .tenacity import retryfunc
+from .tenacity import retryfunc, fallback
 
 if TYPE_CHECKING:
     from ..pc import Path
