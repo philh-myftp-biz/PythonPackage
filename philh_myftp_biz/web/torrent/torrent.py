@@ -158,7 +158,7 @@ class Torrent:
         if self.exists:
             self.raw.recheck()
             return True
-        elif self.file:
+        elif self.file and self.file.exists:
             qbit.torrents_add(torrent_files=self.file.bytes)
         else:
             qbit.torrents_add(self.url)
@@ -187,7 +187,7 @@ class Torrent:
             'seeders': self.seeders,
             'leechers': self.leechers,
             'uploaded': self.uploaded and self.uploaded.unix,
-            'file': self.file.path,
+            'file': self.file and self.file.path,
             'type': self.type
         }
 
