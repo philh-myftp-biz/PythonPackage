@@ -23,10 +23,11 @@ class List[V](Collection[V, list[V]]):
         if len(self.data) > 0:
             return choice(self.data)
 
-    def max(self, func:Func=lambda x: x) -> None | V:
-        if len(self.data) > 0:
-            return max(self.read(), key=func)
-        return None
+    def max(self, 
+        func: Func|None = None,
+        default: V = None,
+    ) -> None | V:
+        return max(self.data, key=func, default=default)
     
     #=======================================
 
