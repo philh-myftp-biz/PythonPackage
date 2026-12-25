@@ -1,13 +1,10 @@
 # Copyright (c) 2026 Phil Hunt
 
-from ...functools import singleton
-from typing import TYPE_CHECKING
-from logger2 import Log
-
+from typing import TYPE_CHECKING, Generator
 from ...array import SortFunc, FilterFunc
-from ...json import List
-
 from qbittorrentapi.client import Client
+from ...functools import singleton
+from logger2 import Log
 
 if TYPE_CHECKING:
     from .torrent import Torrent
@@ -64,32 +61,20 @@ class qBitTorrent(Client):
         rm_files: bool = True,
         func: FilterFunc['Torrent'] = lambda t: True
     ) -> None:
-        
-        torrents = self.queue
-        torrents.filter(func)
-
-        for torrent in torrents:
+        for torrent in filter(func, self.queue):
             torrent.stop(rm_files)
 
     @Log.on_call
     def sort(self,
         func: SortFunc['Torrent']
     ) -> None:
-        torrents = self.queue
-        torrents.sort(func)
-        torrents.reverse()
-
-        (t.top_priority() for t in torrents)
+        for t in reversed(sorted(self.queue, key=func)):
+            t.raw.top_priority()
 
     @property
     @Log.on_call
-    def queue(self) -> List['Torrent']:
+    def queue(self) -> Generator['Torrent', None, None]:
         from .torrent import Torrent
-
-        items = []
-
         for t in self.torrents_info():
-            items += [Torrent(hash=t.hash)]
-
-        return List(items) # pyright: ignore[reportReturnType]
+            yield Torrent(hash=t.hash)
 
