@@ -20,10 +20,10 @@ __all__ = [
     "SupportsBytes",
     "SupportsStr",
     "SupportsJSON",
+    "retryfunc",
     "is_iterable",
     "single_use",
     "loc",
-    "retryfunc",
     "singleton",
     "remport",
     "return_type",
@@ -36,6 +36,7 @@ from .paths import cpath, spath
 from .cache import TransitoryCache, cached_property, clear_cache, diskcache
 from .force_types import force_in_types, force_out_type
 from .supports import SupportsInt, SupportsFloat, SupportsBytes, SupportsStr, SupportsJSON
+from .tenacity import retryfunc
 
 if TYPE_CHECKING:
     from ..pc import Path
@@ -72,20 +73,6 @@ def single_use(f): # pyright: ignore[reportMissingParameterType]
 def loc(obj:Any) -> str:
     """Get the hexadecimal location of an instance in memory"""
     return hex(id(obj))
-
-# @dead-code-ignore
-def retryfunc(
-    tries: int = 3,
-    interval: int = 0,
-    exc: Exception = Exception
-):
-    from tenacity import retry, stop_after_attempt, wait_fixed, retry_if_exception_type
-
-    return retry(
-        stop = stop_after_attempt(tries),
-        wait = wait_fixed(interval),
-        retry = retry_if_exception_type(exc)
-    )
 
 def singleton[T](
     cls: type[T] | Callable[..., T]
