@@ -23,7 +23,7 @@ class Collection[T, STRUCT]:
         
         self.file = file
 
-        if data is None:
+        if t is None:
             self.clear()
         else:
             self.data = deepcopy(self.cls(t))
