@@ -12,6 +12,7 @@ __all__ = [
     "_omdb_url",
     "_get_omdb",
     "movie",
+    "_first_season",
     "show",
 ]
 
@@ -61,6 +62,7 @@ def _get_omdb(**params) -> dict:
         raise ConnectionAbortedError(error)
 
 #=================================================================
+# Movie
 
 # @dead-code-ignore
 def movie(title:str, year:int) -> None | MovieData:
@@ -82,6 +84,11 @@ def movie(title:str, year:int) -> None | MovieData:
             pass
 
         return m
+
+#=================================================================
+# Show
+
+_first_season = 0
 
 # @dead-code-ignore
 def show(
@@ -107,12 +114,12 @@ def show(
         pass
 
     try:
-        total_seasons = int( r1['totalSeasons'] )
+        total_seasons = range(_first_season, int(r1['totalSeasons']))
     except ValueError:
-        total_seasons = 0
+        total_seasons = []
     
     # Iter through all seasons by #
-    for s in range(total_seasons+1):
+    for s in total_seasons:
 
         r2: dict = _get_tmdb(f'/tv/{show.tmdb_id}/season/{s}')
 
@@ -138,3 +145,4 @@ def show(
 
     return show
 
+#=================================================================
