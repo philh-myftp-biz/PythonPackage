@@ -13,7 +13,7 @@ struct Ring;
 
 struct Key {
 
-    pyobj kr = import("keyring");
+    pyobj kr;
 
     Ring* ring;
     str name;
@@ -21,6 +21,7 @@ struct Key {
     py::kwargs _base_kw;
 
     Key(Ring* ring, str name) {
+        this->kr = import("keyring");
         this->ring = ring;
         this->name = name;
         _base_kw["service_name"] = ring->rname;
