@@ -22,8 +22,10 @@ class PyModule:
 
         sublist = ['-m', self.name]
 
-        for proc in rscan():
-            if (proc.cwd == self.cwd) and is_sublist(sublist, proc.cmdline):
+        for proc in rscan(attrs=['cwd', 'cmdline']):
+            _cwd = proc.info.get('cwd')
+            _cmd = proc.info.get('cmdline') or []
+            if (_cwd == self.cwd) and is_sublist(sublist, _cmd):
                 
                 if proc.is_running():
                     yield proc
