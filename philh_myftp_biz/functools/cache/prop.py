@@ -1,9 +1,12 @@
 # Copyright (c) 2026 Phil Hunt
 
 from functools import cached_property as _cached_property
+from cached_property import cached_property_with_ttl
+from typing import Callable
 
 __all__ = [
     "cached_property",
+    "cached_property_ttl",
 ]
 
 class cached_property[T](_cached_property[T]):
@@ -26,4 +29,9 @@ class cached_property[T](_cached_property[T]):
     
     def setter(self, fset):
         return type(self)(self.func, fset=fset)
+
+def cached_property_ttl(ttl: float):
+    def decorator[T](func: Callable[..., T]) -> _cached_property[T]:
+        return cached_property_with_ttl(ttl=ttl)(func) # type: ignore[return-value]
+    return decorator
 

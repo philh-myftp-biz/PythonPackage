@@ -4,11 +4,12 @@ from functools import cached_property as _cached_property
 from typing import Any
 
 from .transitory import TransitoryCache
-from .prop import cached_property
+from .prop import cached_property, cached_property_ttl
 
 __all__ = [
     "TransitoryCache",
     "cached_property",
+    "cached_property_ttl",
     "clear_cache",
     "diskcache",
 ]
