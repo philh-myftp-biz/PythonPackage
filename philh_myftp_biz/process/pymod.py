@@ -2,6 +2,7 @@
 
 from ..functools import force_in_types
 from .psutil import rscan, Process
+from typing import Generator
 from ..pc.Path import Path
 
 __all__ = [
@@ -16,28 +17,28 @@ class PyModule:
         self.name = path.name
 
     @property
-    def procs(self) -> list[Process]:
+    def procs(self) -> Generator[Process, None, None]:
         from ..array import is_sublist
 
-        _procs: list[Process] = []
         sublist = ['-m', self.name]
 
         for proc in rscan():
             if (proc.cwd == self.cwd) and is_sublist(sublist, proc.cmdline):
-                _procs += proc,
-                _procs += proc.descendants
+                
+                if proc.is_running():
+                    yield proc
+                
+                for p in proc.descendants:
+                    if p.is_running():
+                        yield p
+
                 break
 
-        return list(filter(
-            lambda p: p.is_running(),
-            _procs
-        ))
-
     def stop(self) -> None:
-        for p in reversed(self.procs):
+        for p in reversed(list(self.procs)):
             p.terminate()
 
     @property
     def exists(self) -> bool:
-        return len(self.procs) > 0
+        return next(self.procs, None) is not None
 
