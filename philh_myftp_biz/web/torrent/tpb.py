@@ -23,7 +23,7 @@ url = URL("https://thepiratebay11.com/search/{}/1/99/200")
 # @dead-code-ignore
 driver: 'Driver' = None
 
-cache: TransitoryCache[list[Torrent]] = TransitoryCache('__tpb__')
+cache: TransitoryCache[list[Torrent]] = TransitoryCache.DISK('__tpb__')
 
 @Log.on_call
 # @dead-code-ignore
