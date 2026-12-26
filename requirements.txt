@@ -34,4 +34,3 @@ logger2==2026.12.8
 frozendict==2.4.7
 bencoding==0.2.6
 typing_extensions==4.16.0
-cachetools==8.0.5
