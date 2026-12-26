@@ -111,7 +111,7 @@ class Service(Path, Device):
         elif not self.enabled:
             raise ServiceDisabledError(self)
 
-        self._run('Stop')
+        self.stop()
         self._run('Start')
 
     @property
