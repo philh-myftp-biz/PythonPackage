@@ -1,5 +1,6 @@
 # Copyright (c) 2026 Phil Hunt
 
+from ..functools.cache.prop import cached_property_ttl
 from ..pc.hardware import Device, HealthStatus as HS
 from json.decoder import JSONDecodeError
 from functools import cached_property
@@ -114,7 +115,7 @@ class Service(Path, Device):
         self.stop()
         self._run('Start')
 
-    @property
+    @cached_property_ttl(ttl=2)
     def running(self) -> bool:
         """Service is running"""
 
