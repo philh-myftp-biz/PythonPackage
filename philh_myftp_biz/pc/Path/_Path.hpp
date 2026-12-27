@@ -56,7 +56,7 @@ class _Path : public fs::path { public:
     vector<_Path> _iter() const {
         try {
             vector<_Path> out;
-            for (const auto& entry : Iter(*this)) {
+            for (const auto& entry : Iter(*this, fs::directory_options::skip_permission_denied)) {
                 out.emplace_back(entry.path());
             }
             return out;
