@@ -102,10 +102,10 @@ class _Path : public fs::path { public:
         return nullopt;
     }
 
-    str seg(size_t i = -1) {
+    str seg(int i = -1) {
         
         size_t end = path.length();
-        if (path[end-1] == '/') end--;
+        if (end > 0 && path[end-1] == '/') end--;
         
         std::stringstream ss(path.substr(0, end));
         
@@ -116,7 +116,8 @@ class _Path : public fs::path { public:
                 parts.push_back(line);
         }
 
-        if (i < 0) i += parts.size();
+        if (i < 0)
+            i += static_cast<int>(parts.size());
         
         return parts[i];        
     }
