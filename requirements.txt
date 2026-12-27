@@ -35,3 +35,4 @@ frozendict==2.4.7
 bencoding==0.2.6
 typing_extensions==4.16.0
 cached-property==2.0.1
+funcy==2.1

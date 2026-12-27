@@ -2,6 +2,7 @@
 
 from ...functools.cache import TransitoryCache
 from typing import TYPE_CHECKING, Generator
+from funcy.flow import collecting
 from .torrent import Torrent
 from logger2 import Log
 from ..url import URL
@@ -35,7 +36,9 @@ def search(*queries:str) -> Generator[Torrent, None, None]:
         yield from _search(q.replace('.', '').replace("'", ''))
         yield from _search(q.replace('.', ' ').replace("'", ' '))
 
-def _search(query:str) -> list[Torrent]:
+@cache.memoize
+@collecting
+def _search(query:str) -> Generator[Torrent, None, None]:
     """Search thePirateBay for magnets"""
     from ...time import from_string
     from .name import NameParser
@@ -43,10 +46,7 @@ def _search(query:str) -> list[Torrent]:
     from ..driver import Driver
     from ...db import Size
 
-    global driver, url, cache
-
-    if query in cache:
-        return cache[query]
+    global driver, url
 
     if driver is None:
         driver = Driver()
@@ -57,9 +57,7 @@ def _search(query:str) -> list[Torrent]:
     try:
         driver.run("window.lines = document.getElementById('searchResult').children[1].children", False)
     except RuntimeError:
-        return []
-
-    results = []
+        return
 
     # Iter from 0 to # of lines
     for x in range(driver.run('return lines.length')):
@@ -89,11 +87,8 @@ def _search(query:str) -> list[Torrent]:
             elif 'show' in _type:
                 t.type = 'Show'
 
-            results += [t]
+            yield t
 
         except (KeyError, RuntimeError):
             Log.VERB(exc_info=True)
-
-    cache[query] = results
-    return results
 
