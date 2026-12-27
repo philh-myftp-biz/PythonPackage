@@ -20,10 +20,12 @@ class _Path : public fs::path { public:
     str wpath;
 
     void _init() {
-        if (is_dir() && !path.empty() && path.back() != '/')
+        fs::path::operator=(fs::path(path));
+        if (is_dir() && !path.empty() && path.back() != '/') {
             path.push_back('/');
+            fs::path::operator=(fs::path(path));
+        }
         wpath = stru::replace<str>(path, "/", "\\");
-        fs::path::operator=(fs::path(path));    
     }
 
     _Path(py::object raw_path) {
