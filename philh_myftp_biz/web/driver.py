@@ -1,10 +1,12 @@
 # Copyright (c) 2026 Phil Hunt
 
+from selenium.common.exceptions import WebDriverException
 from ..functools.force_types import force_in_types
 from ..functools import single_use, is_iterable
 from selenium.webdriver.remote.webelement import WebElement
 from typing import Literal, TYPE_CHECKING, Self
 from dataclasses import dataclass
+from funcy.flow import ignore
 
 if TYPE_CHECKING:
     from .url import URL
@@ -165,7 +167,6 @@ class Driver:
     @force_in_types
     def open(self, url:str) -> None:
         """Open a url"""
-        from selenium.common.exceptions import WebDriverException
         from urllib3.exceptions import ReadTimeoutError
         from logger2 import Log
 
@@ -205,25 +206,17 @@ class Driver:
         self.close()  
 
     @property
+    @ignore(WebDriverException)
     def HTML(self) -> str | None:
         """HTML of the Current Page"""
-        from selenium.common.exceptions import WebDriverException
-        
-        try:
-            return self._drvr.page_source
-        except WebDriverException:
-            pass
+        return self._drvr.page_source
         
     @property
+    @ignore(WebDriverException)
     def URL(self) -> 'URL | None':
         """URL of the Current Page"""
-        from selenium.common.exceptions import WebDriverException
         from .url import URL
-
-        try:
-            return URL(self._drvr.current_url)
-        except WebDriverException:
-            pass
+        return URL(self._drvr.current_url)
 
     @property
     def Soup(self):
