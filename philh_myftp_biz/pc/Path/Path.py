@@ -2,10 +2,10 @@
 
 from typing import Literal, Generator, TYPE_CHECKING, Any
 from functools import cached_property
-from pathlib import PurePosixPath
 from .helpers import PathPair
 from .lib import _Path
 from ... import file
+import pathlib
 
 if TYPE_CHECKING:
     from .helpers import _mtime, _cd
@@ -29,7 +29,7 @@ class Path(_Path):
         
         super().__init__(path)
 
-        self._pure = PurePosixPath(self.path)
+        self._pure = pathlib.Path(self.path)
 
         self.set_access = _set_access(self)
         self.mtime = _mtime(self)
@@ -94,24 +94,15 @@ class Path(_Path):
 
     @property
     def children(self) -> Generator['Path', None, None]:
-        from os import scandir
-        
         if self.is_file:
             raise TypeError('Cannot get children of a file')
-        
-        return (Path(p) for p in scandir(self.path))
+        yield from map(Path, self._pure.glob("*"))
 
     @property
     def descendants(self) -> Generator['Path', None, None]:
-        from os.path import join
-        from os import walk
-
         if self.is_file:
             raise TypeError('Cannot get children of a file')
-
-        for root, dirs, files in walk(self.path):
-            for name in dirs+files:
-                yield Path(join(root, name))
+        yield from map(Path, self._pure.rglob("*"))
 
     @cached_property
     def parent(self) -> 'Path':
