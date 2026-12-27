@@ -75,11 +75,8 @@ class _Path : public fs::path { public:
     }
 
     str ext() {
-        str _ext = extension().string();
-        if (!_ext.empty() && _ext.front() == '.')
-            _ext.erase(0, 1);
-        std::transform(_ext.begin(), _ext.end(), _ext.begin(), ::tolower);
-        return _ext;
+        str _ext = stru::erase<str>(extension().string(), ".");
+        return stru::lower(_ext);
     }
 
     bool exists() const {
