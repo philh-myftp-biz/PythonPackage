@@ -19,23 +19,14 @@ class _Path : public fs::path { public:
     str path;
     str wpath;
 
-    void _init() {
+    _Path(pyobj path_obj) {
+        path = _parse(path_obj);
         fs::path::operator=(fs::path(path));
         if (is_dir() && !path.empty() && path.back() != '/') {
             path.push_back('/');
             fs::path::operator=(fs::path(path));
         }
         wpath = stru::replace<str>(path, "/", "\\");
-    }
-
-    _Path(py::object raw_path) {
-        path = _parse(raw_path);
-        _init();
-    }
-
-    _Path(fs::path fspath) {
-        path = fspath.lexically_normal().generic_string();
-        _init();
     }
 
     static str _parse(pyobj path_obj) {
