@@ -67,7 +67,7 @@ class _Path : public fs::path { public:
         }
     }
 
-    str name() {
+    str name() const {
         if (is_file()) {
             return stem().string();
         } else if (is_dir()) {
@@ -76,7 +76,7 @@ class _Path : public fs::path { public:
         return "";
     }
 
-    str ext() {
+    str ext() const {
         str _ext = stru::erase<str>(extension().string(), ".");
         return stru::lower(_ext);
     }
@@ -98,13 +98,13 @@ class _Path : public fs::path { public:
         return fs::is_directory(*this, ec);
     }
 
-    optional<size_t> size() {
+    optional<size_t> size() const {
         if (is_file())
             return fs::file_size(*this);
         return nullopt;
     }
 
-    str seg(int i = -1) {
+    str seg(int i = -1) const {
         
         size_t end = path.length();
         if (end > 0 && path[end-1] == '/') end--;
