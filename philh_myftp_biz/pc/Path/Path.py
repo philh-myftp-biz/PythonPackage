@@ -94,15 +94,24 @@ class Path(_Path):
 
     @property
     def children(self) -> Generator['Path', None, None]:
+        from os import scandir
+        
         if self.is_file:
             raise TypeError('Cannot get children of a file')
-        return map(Path, super().children) # pyright: ignore[reportReturnType]
+        
+        return (Path(p) for p in scandir(self.path))
 
     @property
     def descendants(self) -> Generator['Path', None, None]:
+        from os.path import join
+        from os import walk
+
         if self.is_file:
             raise TypeError('Cannot get children of a file')
-        return map(Path, super().descendants) # pyright: ignore[reportReturnType]
+
+        for root, dirs, files in walk(self.path):
+            for name in dirs+files:
+                yield Path(join(root, name))
 
     @cached_property
     def parent(self) -> 'Path':

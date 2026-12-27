@@ -52,23 +52,6 @@ class _Path : public fs::path { public:
         return _Path(fs::path(*this) / rhs);
     }
 
-    template <typename Iter>
-    vector<_Path> _iter() const {
-        try {
-            vector<_Path> out;
-            for (const auto& entry : Iter(*this, fs::directory_options::skip_permission_denied)) {
-                out.emplace_back(entry.path());
-            }
-            return out;
-        } catch (const std::filesystem::filesystem_error& e) {
-            errno = e.code().value()
-                ? e.code().default_error_condition().value()
-                : ENOENT;
-            PyErr_SetFromErrnoWithFilename(PyExc_FileNotFoundError, this->path.c_str());
-            throw py::error_already_set();
-        }
-    }
-
     str name() const {
         if (is_file()) {
             return stem().string();
