@@ -74,7 +74,9 @@ class Path(_Path):
         if self.is_file:
             raise TypeError("Parent path cannot be a file")
 
-        return self / name
+        return Path(self._pure / name)
+    
+    __truediv__ = child
     
     def __format__(self, spec:str) -> str:
         return f'{self.path:{spec}}'
@@ -82,9 +84,6 @@ class Path(_Path):
     def __eq__(self, other:object) -> bool:
         o = self._parse(other)
         return (self.path == o)
-        
-    def __truediv__(self, rhs: Any) -> 'Path':
-        return Path(super().__truediv__(rhs))
 
     @property
     def fsize(self) -> str:

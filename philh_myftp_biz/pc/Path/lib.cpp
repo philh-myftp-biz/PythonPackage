@@ -25,7 +25,6 @@ PYBIND11_MODULE(lib, m) {
         .def("__str__", &_Path::__str__)
         .def("__repr__", &_Path::__str__)
         .def("__fspath__", &_Path::__str__)
-        .def("__truediv__", &_Path::operator/)
         .def_readonly("path", &_Path::path)
         .def_readonly("wpath", &_Path::wpath)
         .def_property_readonly("ext", &_Path::ext)
