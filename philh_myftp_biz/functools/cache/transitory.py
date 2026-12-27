@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Phil Hunt
 
+from typing import Any, cast, Callable
 from ...pc.Path.lib import loc
-from typing import Any, cast
 from diskcache import Cache
 
 __all__ = [
@@ -22,4 +22,7 @@ class TransitoryCache[T](Cache):
 
     def __setitem__(self, key: str, value: T) -> None:
         self.set(key, value, retry=True, expire=self._expire)
+
+    def memoize[**P](self, func: Callable[P, T]) -> Callable[P, T]:
+        return super().memoize(expire=self._expire)(func) # pyright: ignore[reportReturnType]
 
