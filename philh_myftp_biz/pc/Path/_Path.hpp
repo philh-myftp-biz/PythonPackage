@@ -61,7 +61,9 @@ class _Path : public fs::path { public:
             }
             return out;
         } catch (const std::filesystem::filesystem_error& e) {
-            errno = ENOENT;
+            errno = e.code().value()
+                ? e.code().default_error_condition().value()
+                : ENOENT;
             PyErr_SetFromErrnoWithFilename(PyExc_FileNotFoundError, this->path.c_str());
             throw py::error_already_set();
         }
