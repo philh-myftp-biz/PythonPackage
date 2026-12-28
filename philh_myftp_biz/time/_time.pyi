@@ -3,7 +3,6 @@ import typing
 class Stopwatch:
     def __init__(self) -> None:
         """__init__(self: philh_myftp_biz.time._time.Stopwatch) -> None"""
-    def _pybind11_conduit_v1_(self, *args, **kwargs): ...
     def start(self) -> Stopwatch:
         """start(self: philh_myftp_biz.time._time.Stopwatch) -> philh_myftp_biz.time._time.Stopwatch"""
     def stop(self) -> Stopwatch:
@@ -32,7 +31,6 @@ class Stopwatch:
 class TimeStamp:
     def __init__(self, stamp: typing.SupportsFloat | typing.SupportsIndex, tz: str = ...) -> None:
         """__init__(self: philh_myftp_biz.time._time.TimeStamp, stamp: typing.SupportsFloat | typing.SupportsIndex, tz: str = 'America/New_York') -> None"""
-    def _pybind11_conduit_v1_(self, *args, **kwargs): ...
     def stamp(self, format: str = ...) -> object:
         """stamp(self: philh_myftp_biz.time._time.TimeStamp, format: str = '%Y-%m-%d %H:%M:%S') -> object"""
     def __eq__(self, arg0: object) -> bool:
@@ -85,7 +83,6 @@ class TimeStamp:
 class Timeout(Stopwatch):
     def __init__(self, timeout: typing.SupportsInt | typing.SupportsIndex) -> None:
         """__init__(self: philh_myftp_biz.time._time.Timeout, timeout: typing.SupportsInt | typing.SupportsIndex) -> None"""
-    def _pybind11_conduit_v1_(self, *args, **kwargs): ...
     def check(self) -> None:
         """check(self: philh_myftp_biz.time._time.Timeout) -> None"""
     @property

@@ -10,7 +10,6 @@ class _Path:
     @staticmethod
     def _parse(arg0: object) -> str:
         """_parse(arg0: object) -> str"""
-    def _pybind11_conduit_v1_(self, *args, **kwargs): ...
     @overload
     def seg(self, i: typing.SupportsInt | typing.SupportsIndex = ...) -> str:
         """seg(self: philh_myftp_biz.pc.Path.lib._Path, i: typing.SupportsInt | typing.SupportsIndex = -1) -> str
@@ -61,7 +60,6 @@ class _Path:
 class _loc:
     def __init__(self) -> None:
         """__init__(self: philh_myftp_biz.pc.Path.lib._loc) -> None"""
-    def _pybind11_conduit_v1_(self, *args, **kwargs): ...
     @property
     def cache(self) -> Path:
         """(arg0: philh_myftp_biz.pc.Path.lib._loc) -> Path"""

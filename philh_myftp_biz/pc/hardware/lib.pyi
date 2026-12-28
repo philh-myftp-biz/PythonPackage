@@ -7,7 +7,6 @@ class Device:
         """__init__(self: philh_myftp_biz.pc.hardware.lib.Device) -> None"""
     def _powershell(self, *args, **kwargs):
         """_powershell(self: philh_myftp_biz.pc.hardware.lib.Device, arg0: str) -> nlohmann::json_abi_v3_12_0::basic_json<std::map,std::vector,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool,__int64,unsigned __int64,double,std::allocator,nlohmann::json_abi_v3_12_0::adl_serializer,std::vector<unsigned char,std::allocator<unsigned char> >,void>"""
-    def _pybind11_conduit_v1_(self, *args, **kwargs): ...
     @staticmethod
     def search() -> list[Device]:
         """search() -> list[philh_myftp_biz.pc.hardware.lib.Device]"""
@@ -38,7 +37,6 @@ class HardDrive(Device):
     HealthStatus: HealthStatus
     def __init__(self, Tower: str, Conn: str, Slot: typing.SupportsInt | typing.SupportsIndex, SN: str) -> None:
         """__init__(self: philh_myftp_biz.pc.hardware.lib.HardDrive, Tower: str, Conn: str, Slot: typing.SupportsInt | typing.SupportsIndex, SN: str) -> None"""
-    def _pybind11_conduit_v1_(self, *args, **kwargs): ...
     @staticmethod
     def search() -> list[HardDrive]:
         """search() -> list[philh_myftp_biz.pc.hardware.lib.HardDrive]"""
@@ -86,7 +84,6 @@ class HealthStatus(enum.IntEnum):
 class PCIeCard(Device):
     def __init__(self, VendorID: typing.SupportsInt | typing.SupportsIndex, DeviceID: typing.SupportsInt | typing.SupportsIndex, Slot: typing.SupportsInt | typing.SupportsIndex, Lanes: typing.SupportsInt | typing.SupportsIndex = ...) -> None:
         """__init__(self: philh_myftp_biz.pc.hardware.lib.PCIeCard, VendorID: typing.SupportsInt | typing.SupportsIndex, DeviceID: typing.SupportsInt | typing.SupportsIndex, Slot: typing.SupportsInt | typing.SupportsIndex, Lanes: typing.SupportsInt | typing.SupportsIndex = 0) -> None"""
-    def _pybind11_conduit_v1_(self, *args, **kwargs): ...
     @staticmethod
     def search() -> list[PCIeCard]:
         """search() -> list[philh_myftp_biz.pc.hardware.lib.PCIeCard]"""
@@ -107,7 +104,6 @@ class Tower(Device):
     HardDrives: list[HardDrive]
     def __init__(self, arg0: str) -> None:
         """__init__(self: philh_myftp_biz.pc.hardware.lib.Tower, arg0: str) -> None"""
-    def _pybind11_conduit_v1_(self, *args, **kwargs): ...
     @property
     def Tower(self) -> str:
         """(self: philh_myftp_biz.pc.hardware.lib.Tower) -> str"""
@@ -118,7 +114,6 @@ class VirtualDisk(Device):
         """__init__(self: philh_myftp_biz.pc.hardware.lib.VirtualDisk, Name: str, Mount: str) -> None"""
     def Repair(self) -> None:
         """Repair(self: philh_myftp_biz.pc.hardware.lib.VirtualDisk) -> None"""
-    def _pybind11_conduit_v1_(self, *args, **kwargs): ...
     @property
     def Mount(self) -> str:
         """(self: philh_myftp_biz.pc.hardware.lib.VirtualDisk) -> str"""
