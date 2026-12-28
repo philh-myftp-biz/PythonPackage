@@ -26,6 +26,8 @@ driver: 'Driver' = None
 
 cache: TransitoryCache[list[Torrent]] = TransitoryCache('__tpb__')
 
+_BAD_LINE_MSG = "TypeError: can't access property \"children\", lines[30].children[3] is undefined"
+
 @Log.on_call
 # @dead-code-ignore
 def search(*queries:str) -> Generator[Torrent, None, None]:
@@ -89,6 +91,7 @@ def _search(query:str) -> Generator[Torrent, None, None]:
 
             yield t
 
-        except (KeyError, RuntimeError):
-            Log.VERB(exc_info=True)
+        except (KeyError, RuntimeError) as e:
+            if _BAD_LINE_MSG not in str(e):
+                Log.VERB(exc_info=True)
 
