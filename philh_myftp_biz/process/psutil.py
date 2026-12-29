@@ -111,3 +111,18 @@ class Process(_Process):
                 limit_percentage = percent
             )
 
+    def __eq__(self, other:'Process'):
+        return self.__getstate__() == other.__getstate__()
+
+    def __getstate__(self):
+        return {
+            'pid': self.pid,
+            'name': self.name(),
+            'ctime': self.create_time(),
+        }
+
+    def __setstate__(self, state:dict):
+        super().__init__(state['pid'])
+        if self.create_time() != state['ctime']:
+            raise NoSuchProcess(state['pid'], state['name'])
+
