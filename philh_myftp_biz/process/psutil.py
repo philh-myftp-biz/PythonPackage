@@ -46,6 +46,12 @@ class Process(_Process):
             rscan(attrs=["name"])
         )
 
+    def kill(self, recurse:bool=False):
+        if recurse:
+            for proc in self.descendants:
+                _Process.kill(proc)
+        super().kill()
+
     @property
     def is_mutable(self) -> bool:
         try:
