@@ -22,16 +22,20 @@ class Popen2(Popen):
         cwd: Any = None,
         show: bool = True,
         *,
+        stdin: None | Literal[DEVNULL] = None,
         stdout: Literal[PIPE, DEVNULL] = PIPE,
         stderr: Literal[PIPE, STDOUT, DEVNULL] = PIPE,
+        creationflags: int = 0,
         bufsize: int = 0,
     ) -> None:
         
         super().__init__(
             args = [str(a) for a in args],
             cwd = cwd and str(cwd),
+            stdin = stdin,
             stdout = stdout,
             stderr = stderr,
+            creationflags = creationflags,
             bufsize = bufsize,
         )
 
