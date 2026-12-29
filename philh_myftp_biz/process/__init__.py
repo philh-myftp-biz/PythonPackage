@@ -18,13 +18,14 @@ __all__ = [
     "Popen2",
     "STDOUT",
     "PIPE",
+    "DEVNULL",
 ]
 
 from .SubProcess import SubProcess, Run, RunHidden, Start, StartHidden, TerminalMap
 
 from .Thread import Thread, Sleeper, Watcher, Looper, Alive
 
-from .popen import Popen2, STDOUT, PIPE
+from .popen import Popen2, STDOUT, PIPE, DEVNULL
 
 from .psutil import rscan, Process
 

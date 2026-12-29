@@ -1,6 +1,6 @@
 # Copyright (c) 2026 Phil Hunt
 
-from subprocess import Popen, STDOUT, PIPE, CalledProcessError
+from subprocess import Popen, STDOUT, PIPE, DEVNULL, CalledProcessError
 from typing import Any, Iterable, Literal, NoReturn, IO
 from ..text.uio import UnconsumingIO
 from threading import Thread
@@ -12,6 +12,7 @@ __all__ = [
     "Popen2",
     "STDOUT",
     "PIPE",
+    "DEVNULL",
 ]
 
 class Popen2(Popen):
@@ -21,8 +22,8 @@ class Popen2(Popen):
         cwd: Any = None,
         show: bool = True,
         *,
-        stdout: Literal[PIPE] = PIPE,
-        stderr: Literal[PIPE, STDOUT] = PIPE,
+        stdout: Literal[PIPE, DEVNULL] = PIPE,
+        stderr: Literal[PIPE, STDOUT, DEVNULL] = PIPE,
         bufsize: int = 0,
     ) -> None:
         
