@@ -1,8 +1,8 @@
 # Copyright (c) 2026 Phil Hunt
 
+from subprocess import DEVNULL, DETACHED_PROCESS, CREATE_NEW_PROCESS_GROUP, CREATE_BREAKAWAY_FROM_JOB
 from typing import Literal, TYPE_CHECKING, Any, TypedDict
 from ..text.uio import UnconsumingIO
-from .Thread import ThreadedFunc
 from sys import executable
 from copy import deepcopy
 
@@ -18,6 +18,7 @@ __all__ = [
     "RunHidden",
     "Start",
     "StartHidden",
+    "StartDetached",
 ]
 
 class Terminal(TypedDict):
@@ -64,6 +65,7 @@ class SubProcess:
 
     _hide: bool
     _wait: bool
+    _detach: bool
 
     def __init__(self,
         *args: 'str|Path',
@@ -93,10 +95,18 @@ class SubProcess:
 
         Log.VERB(f'Running Subprocess:\n{args=}\n{dir=}\nhide={self._hide}\nwait={self._wait}')
 
+        kwargs = {}
+        if self._detach:
+            kwargs['stdin'] = DEVNULL
+            kwargs['stdout'] = DEVNULL
+            kwargs['stderr'] = DEVNULL
+            kwargs['creationflags'] = DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP | CREATE_BREAKAWAY_FROM_JOB
+
         self._process = Popen2(
             args = args, 
             cwd = dir,
             show = not self._hide,
+            **kwargs,
         )
 
         self.stop = self._process.kill
@@ -153,16 +163,25 @@ class SubProcess:
 class Run(SubProcess):
     _hide = False
     _wait = True
+    _detach = False
 
 class RunHidden(SubProcess):
     _hide = True
     _wait = True
+    _detach = False
 
 class Start(SubProcess):
     _hide = False
     _wait = False
+    _detach = False
 
 class StartHidden(SubProcess):
     _hide = True
     _wait = False
+    _detach = False
+
+class StartDetached(SubProcess):
+    _hide = True
+    _wait = False
+    _detach = True
 

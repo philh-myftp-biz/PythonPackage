@@ -6,6 +6,7 @@ __all__ = [
     "RunHidden",
     "Start",
     "StartHidden",
+    "StartDetached",
     "TerminalMap",
     "Thread",
     "Sleeper",
@@ -21,7 +22,7 @@ __all__ = [
     "DEVNULL",
 ]
 
-from .SubProcess import SubProcess, Run, RunHidden, Start, StartHidden, TerminalMap
+from .SubProcess import SubProcess, Run, RunHidden, Start, StartHidden, StartDetached, TerminalMap
 
 from .Thread import Thread, Sleeper, Watcher, Looper, Alive
 
