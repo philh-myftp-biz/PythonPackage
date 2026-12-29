@@ -63,12 +63,16 @@ class Service(Device):
 
     @property
     def HealthStatus(self) -> HS:
-        if not self.path.exists:
+        if not self.exists:
             return HS.MISSING
         elif self.running:
             return HS.RUNNING
         else:
             return HS.STOPPED
+
+    @property
+    def exists(self) -> bool:
+        return self.path.exists
 
     def file(self, name:str) -> Path:
 
@@ -135,7 +139,7 @@ class Service(Device):
 
     @property
     def enabled(self) -> bool:
-        return self.path.exists and not self._lock.exists
+        return self.exists and not self._lock.exists
 
     def disable(self,
         stop: bool = True
