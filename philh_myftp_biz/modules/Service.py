@@ -2,16 +2,13 @@
 
 from ..functools.cache.prop import cached_property_ttl
 from ..pc.hardware import Device, HealthStatus as HS
+from ..process.SubProcess import RunHidden
 from json.decoder import JSONDecodeError
 from functools import cached_property
-from typing import TYPE_CHECKING
 from ..db.keyring import Ring
 from ..pc.Path.lib import loc
 from logger2 import Log
 from ..pc import Path
-
-if TYPE_CHECKING:
-    from philh_myftp_biz.process import RunHidden
 
 __all__ = [
     "ServiceDisabledError",
@@ -88,10 +85,11 @@ class Service(Path, Device):
 
         raise FileNotFoundError(f'{self.path}/{name}.*')
 
-    def _run(self, name:str) -> 'RunHidden':
-        from ..process import RunHidden
-            
-        return RunHidden(
+    def _run[R](self,
+        name: str,
+        runner: type[R] = RunHidden,
+    ) -> R:
+        return runner(
             self.file(name), 
             *self.args,
             terminal = None,
