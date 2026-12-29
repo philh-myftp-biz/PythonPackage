@@ -7,7 +7,6 @@ from json.decoder import JSONDecodeError
 from functools import cached_property
 from ..db.keyring import Ring
 from ..pc.Path.lib import loc
-from logger2 import Log
 from ..pc import Path
 
 __all__ = [
@@ -51,6 +50,7 @@ class Service(Device):
         self.args = stringify(args)
 
         self._lock = _lock_ring.Key(self.Name)
+        self.enable = self._lock.delete
 
         #==============================
 
@@ -101,8 +101,6 @@ class Service(Device):
     ) -> None:
         """Start the Service"""
 
-        Log.VERB(f"Starting Service: {self.path}")
-
         if force:
             pass
         elif self.running:
@@ -133,9 +131,6 @@ class Service(Device):
     
     def stop(self) -> None:
         """Stop the Service"""
-
-        Log.VERB(f"Stopping Service: {self.path}")
-
         self.pymod.stop()
         self._run('Stop')
 
@@ -143,18 +138,9 @@ class Service(Device):
     def enabled(self) -> bool:
         return self.path.exists and not self._lock.exists
 
-    def enable(self) -> None:
-
-        Log.VERB(f"Enabling Service: {self.path=}")
-
-        self._lock.delete()
-
     def disable(self,
         stop: bool = True
     ) -> None:
-
-        Log.VERB(f"Disabling Service: {self.path=}")
-
         if self.enabled:
             self._lock.save(1)
             if stop:
