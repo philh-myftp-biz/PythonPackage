@@ -23,14 +23,9 @@ class Popen2(Popen):
         stderr: Literal[PIPE, STDOUT] = PIPE,
     ) -> None:
         
-        # =====================================
-
-        if cwd is not None:
-            cwd = str(cwd)
-
         super().__init__(
             args = [str(a) for a in args],
-            cwd = cwd,
+            cwd = cwd and str(cwd),
             stdout = PIPE,
             stderr = stderr,
             bufsize = 0,
