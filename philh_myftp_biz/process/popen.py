@@ -20,15 +20,18 @@ class Popen2(Popen):
         args: Iterable[Any],
         cwd: Any = None,
         show: bool = True,
+        *,
+        stdout: Literal[PIPE] = PIPE,
         stderr: Literal[PIPE, STDOUT] = PIPE,
+        bufsize: int = 0,
     ) -> None:
         
         super().__init__(
             args = [str(a) for a in args],
             cwd = cwd and str(cwd),
-            stdout = PIPE,
+            stdout = stdout,
             stderr = stderr,
-            bufsize = 0,
+            bufsize = bufsize,
         )
 
         # =====================================
