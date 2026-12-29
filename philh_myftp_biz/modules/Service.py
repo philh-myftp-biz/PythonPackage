@@ -20,9 +20,9 @@ _lock_ring = Ring("philh_myftp_biz/Service/locks")
 class ServiceDisabledError(Exception):
 
     def __init__(self, serv:'Service') -> None:
-        super().__init__(str(serv.path))
+        super().__init__(serv.Name)
 
-class Service(Path, Device):
+class Service(Device):
     """
     EXAMPLE:
     
@@ -45,18 +45,18 @@ class Service(Path, Device):
         #==============================
         # INIT
 
-        Path.__init__(self, path)
+        self.path = Path(path)
         Device.__init__(self)
 
         self.args = stringify(args)
 
-        self._lock = _lock_ring.Key(self.path)
+        self._lock = _lock_ring.Key(self.Name)
 
         #==============================
 
     @cached_property
     def Name(self) -> str:
-        return self.path
+        return str(self.path)
     
     @property
     def Connected(self) -> bool:
@@ -64,7 +64,7 @@ class Service(Path, Device):
 
     @property
     def HealthStatus(self) -> HS:
-        if not self.exists:
+        if not self.path.exists:
             return HS.MISSING
         elif self.running:
             return HS.RUNNING
@@ -74,7 +74,7 @@ class Service(Path, Device):
     def file(self, name:str) -> Path:
 
         # Iter through all children of the service path
-        for p in self.children:
+        for p in self.path.children:
 
             ISFILE = p.is_file
             NAMEEQ = (p.name.lower() == name.lower())
@@ -93,7 +93,7 @@ class Service(Path, Device):
             self.file(name), 
             *self.args,
             terminal = None,
-            dir = self
+            dir = self.path,
         )
 
     def start(self,
@@ -141,7 +141,7 @@ class Service(Path, Device):
 
     @property
     def enabled(self) -> bool:
-        return self.exists and not self._lock.exists
+        return self.path.exists and not self._lock.exists
 
     def enable(self) -> None:
 
