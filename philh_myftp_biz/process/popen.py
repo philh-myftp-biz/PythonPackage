@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Phil Hunt
 
 from subprocess import Popen, STDOUT, PIPE, CalledProcessError
-from typing import Any, Iterable, Literal, NoReturn
+from typing import Any, Iterable, Literal, NoReturn, IO
 from ..text.uio import UnconsumingIO
 from threading import Thread
 from os import set_blocking
@@ -36,14 +36,8 @@ class Popen2(Popen):
 
         # =====================================
 
-        set_blocking(self.stdout.fileno(), False)
-        self.out = UnconsumingIO(self.stdout)
-
-        if stderr == STDOUT:
-            self.err = UnconsumingIO("")
-        else: 
-            set_blocking(self.stderr.fileno(), False)
-            self.err = UnconsumingIO(self.stderr)
+        self.out = self._config_io(stdout, self.stdout)
+        self.err = self._config_io(stderr, self.stderr)
 
         self._io_map = {
             self.out: sys.stdout,
@@ -59,6 +53,13 @@ class Popen2(Popen):
                 daemon = True
             )
             self._print_t.start()
+
+    def _config_io(self, mode:int, io:IO):
+        if mode == PIPE:
+            set_blocking(io.fileno(), False)
+            return UnconsumingIO(io)
+        else: 
+            return UnconsumingIO("")
 
     @property
     def ok(self) -> bool:
