@@ -6,7 +6,6 @@ from ..process.SubProcess import RunHidden
 from json.decoder import JSONDecodeError
 from functools import cached_property
 from ..db.keyring import Ring
-from ..pc.Path.lib import loc
 from ..pc import Path
 
 __all__ = [
@@ -145,12 +144,4 @@ class Service(Device):
             self._lock.save(1)
             if stop:
                 self.stop()
-
-    @cached_property
-    def logfile(self) -> None | Path:
-
-        path = loc.temp.child('philh_myftp_biz.log')
-
-        if path.exists:
-            return path
 
