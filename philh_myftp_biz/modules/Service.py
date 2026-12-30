@@ -1,8 +1,8 @@
 # Copyright (c) 2026 Phil Hunt
 
+from ..process.SubProcess import RunHidden, StartDetached
 from ..functools.cache.prop import cached_property_ttl
 from ..pc.hardware import Device, HealthStatus as HS
-from ..process.SubProcess import RunHidden
 from json.decoder import JSONDecodeError
 from functools import cached_property
 from ..db.keyring import Ring
@@ -30,7 +30,7 @@ class Service(Device):
 
     './service/*'
         - Running.* (Outputs 'true' or 'false' whether the service is running)
-        - Start.* (Starts the service)
+        - Run.*  (Runs the service)
         - Stop.* (Stops the service)
     """
 
@@ -112,7 +112,11 @@ class Service(Device):
             raise ServiceDisabledError(self)
 
         self.stop()
-        self._run('Start')
+        
+        try:
+            self._run('Start')
+        except FileNotFoundError:
+            self._run('Run', StartDetached)
 
     @cached_property_ttl(ttl=2)
     def running(self) -> bool:
