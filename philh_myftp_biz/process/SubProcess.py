@@ -1,6 +1,6 @@
 # Copyright (c) 2026 Phil Hunt
 
-from subprocess import DEVNULL, DETACHED_PROCESS, CREATE_NEW_PROCESS_GROUP, CREATE_BREAKAWAY_FROM_JOB
+from subprocess import DEVNULL, CREATE_NO_WINDOW, CREATE_NEW_PROCESS_GROUP, CREATE_BREAKAWAY_FROM_JOB
 from typing import Literal, TYPE_CHECKING, Any, TypedDict
 from ..text.uio import UnconsumingIO
 from sys import executable
@@ -100,7 +100,7 @@ class SubProcess:
             kwargs['stdin'] = DEVNULL
             kwargs['stdout'] = DEVNULL
             kwargs['stderr'] = DEVNULL
-            kwargs['creationflags'] = DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP | CREATE_BREAKAWAY_FROM_JOB
+            kwargs['creationflags'] = CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP | CREATE_BREAKAWAY_FROM_JOB
 
         self._process = Popen2(
             args = args, 
