@@ -1,6 +1,6 @@
 # Copyright (c) 2026 Phil Hunt
 
-from ..process.SubProcess import RunHidden, StartDetached
+from ..process.SubProcess import RunHidden, StartDetached, SubProcess
 from ..functools.cache.prop import cached_property_ttl
 from ..pc.hardware import Device, HealthStatus as HS
 from json.decoder import JSONDecodeError
@@ -88,35 +88,37 @@ class Service(Device):
 
         raise FileNotFoundError(f'{self.path}/{name}.*')
 
-    def _run[R](self,
+    def _run(self,
         name: str,
-        runner: type[R] = RunHidden,
-    ) -> R:
-        return runner(
-            self.file(name), 
+        runner: type[SubProcess] = RunHidden,
+    ) -> tuple[Path, SubProcess]:
+        file = self.file(name)
+        proc = runner(
+            file, 
             *self.args,
             terminal = None,
             dir = self.path,
         )
+        return file, proc
 
     def start(self,
         force: bool = False    
-    ) -> None:
+    ) -> tuple[Path|None, SubProcess|None]:
         """Start the Service"""
 
         if force:
             pass
         elif self.running:
-            return
+            return None, None
         elif not self.enabled:
             raise ServiceDisabledError(self)
 
         self.stop()
         
         try:
-            self._run('Start')
+            return self._run('Start')
         except FileNotFoundError:
-            self._run('Run', StartDetached)
+            return self._run('Run', StartDetached)
 
     @cached_property_ttl(ttl=2)
     def running(self) -> bool:
@@ -126,7 +128,7 @@ class Service(Device):
             return True
 
         try:
-            return self._run(name='Running').output(format='json') # pyright: ignore[reportReturnType]
+            return self._run(name='Running')[1].output(format='json') # pyright: ignore[reportReturnType]
         
         except (JSONDecodeError, AttributeError, FileNotFoundError, PermissionError):
             return False
@@ -136,10 +138,10 @@ class Service(Device):
         from ..process.pymod import PyModule
         return PyModule(self.path)
     
-    def stop(self) -> None:
+    def stop(self) -> tuple[Path, SubProcess]:
         """Stop the Service"""
         self.pymod.stop()
-        self._run('Stop')
+        return self._run('Stop')
 
     @property
     def enabled(self) -> bool:
