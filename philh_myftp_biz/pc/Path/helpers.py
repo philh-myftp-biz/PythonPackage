@@ -3,10 +3,17 @@
 from typing import Generator, TYPE_CHECKING, Any
 from dataclasses import dataclass
 from contextlib import chdir
+from sys import platform
 
 if TYPE_CHECKING:
     from ...time import TimeStamp
     from . import Path
+
+if platform == 'win32':
+    from win32con import FILE_ATTRIBUTE_HIDDEN
+    from win32file import GetFileAttributes
+    from win32api import SetFileAttributes
+    import pywintypes
 
 __all__ = [
     "_cd",
@@ -114,10 +121,6 @@ class _visibility:
     path: 'Path'
 
     def hide(self) -> None:
-        from win32con import FILE_ATTRIBUTE_HIDDEN
-        from win32file import GetFileAttributes
-        from win32api import SetFileAttributes
-        from pywintypes import error
 
         if self.hidden:
             return
@@ -131,14 +134,10 @@ class _visibility:
                 str(self.path),
                 (attrs | FILE_ATTRIBUTE_HIDDEN)
             )
-        except error as e:
+        except pywintypes.error as e:
             raise PermissionError(*e.args)
 
     def show(self) -> None:
-        from win32con import FILE_ATTRIBUTE_HIDDEN
-        from win32file import GetFileAttributes
-        from win32api import SetFileAttributes
-        from pywintypes import error
 
         if not self.hidden:
             return
@@ -153,14 +152,11 @@ class _visibility:
                 (attrs & ~FILE_ATTRIBUTE_HIDDEN)
             )
         
-        except error as e:
+        except pywintypes.error as e:
             raise PermissionError(*e.args)
 
     @property
     def hidden(self) -> None | bool:
-        from win32con import FILE_ATTRIBUTE_HIDDEN
-        from win32file import GetFileAttributes
-
         if self.path.exists:
             attrs = GetFileAttributes(str(self.path))
             return bool(attrs & FILE_ATTRIBUTE_HIDDEN)
