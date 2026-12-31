@@ -1,6 +1,7 @@
 # Copyright (c) 2026 Phil Hunt
 
 from frozendict import deepfreeze
+from logger2 import Log
 from typing import Any
 
 __all__ = [
@@ -43,7 +44,6 @@ class Weights:
         return valid, sample, control
 
     def __call__(self, **samples) -> bool:
-        from logger2 import Log
 
         logm: str = 'Weighing Samples:'
         valid = True

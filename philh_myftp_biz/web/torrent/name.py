@@ -1,6 +1,8 @@
 # Copyright (c) 2026 Phil Hunt
 
 from functools import cached_property
+from re import findall
+import PTN
 
 __all__ = [
     "qualities",
@@ -16,10 +18,9 @@ qualities: tuple[str] = (
 class NameParser:
         
     def __init__(self, name:str|None) -> None:
-        from PTN import parse
 
         if name:
-            self._get = parse(name).get
+            self._get = PTN.parse(name).get
         else:
             self._get = lambda x: None
         
@@ -53,7 +54,6 @@ class NameParser:
 
     @cached_property
     def year(self) -> list[int]:
-        from re import findall
 
         m = findall(
             pattern = "(?:19[0-9]|20[0-2])[0-9]",

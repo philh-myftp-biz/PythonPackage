@@ -1,10 +1,11 @@
 # Copyright (c) 2026 Phil Hunt
 
 from functools import cached_property as _cached_property
-from typing import Any
-
-from .transitory import TransitoryCache
 from .prop import cached_property, cached_property_ttl
+from .transitory import TransitoryCache
+from ...pc.Path.lib import loc
+from diskcache import Cache
+from typing import Any
 
 __all__ = [
     "TransitoryCache",
@@ -29,8 +30,6 @@ class _diskcache:
     def __call__(self, 
         expire: int|None = None
     ):
-        from diskcache import Cache
-        from ...pc.Path.lib import loc
 
         if not hasattr(self, 'cache'):
             self.cache = Cache(loc.cache.path)

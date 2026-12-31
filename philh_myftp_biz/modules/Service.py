@@ -6,6 +6,7 @@ from ..pc.hardware import Device, HealthStatus as HS
 from json.decoder import JSONDecodeError
 from functools import cached_property
 from ..db.keyring import Ring
+from ..array import stringify
 from ..pc import Path
 
 __all__ = [
@@ -38,7 +39,6 @@ class Service(Device):
         path: 'str | Path',
         *args: str
     ) -> None:
-        from ..array import stringify
 
         #==============================
         # INIT

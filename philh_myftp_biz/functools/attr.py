@@ -1,9 +1,10 @@
 # Copyright (c) 2026 Phil Hunt
 
+from inspect import signature, ismethod
 from functools import cached_property
 from dataclasses import dataclass
 from typing import Any, Generator
-import builtins
+import builtins, json
 
 __all__ = [
     "dunders",
@@ -63,7 +64,6 @@ class attr:
     
     @cached_property
     def parameters(self) -> list[str]:
-        from inspect import signature, ismethod
 
         try:
 
@@ -103,10 +103,9 @@ class attr:
 
         Formats with json.dumps
         """
-        from ..json import dumps
 
         try:
-            return dumps(
+            return json.dumps(
                 obj = self.value,
                 indent = 2
             )
