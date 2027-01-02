@@ -33,7 +33,7 @@ class Module(Path):
         args: tuple[str]
     ) -> 'SubProcess':
 
-        file: Path = self.file(args[0])
+        file: Path = self[args[0]]
 
         largs: list[str] = list(args)
         largs[0] = str(file)
@@ -72,9 +72,7 @@ class Module(Path):
         """Execute a new hidden Process and capture the output as JSON"""
         return self.runH(*args).output(format='json')
 
-    def file(self,
-        *name: str
-    ) -> 'Path':
+    def __getitem__(self, name:str) -> 'Path':
         """
         Find a file by it's name
 
@@ -83,16 +81,13 @@ class Module(Path):
         EXAMPLE:
 
         # "run.py"
-        m.file('run')
+        m['run']
 
         # "web/script.js"
-        m.file('web', 'script')
-        m/file('web/script')
+        m['web/script']
         """
 
-        parts: list[str] = []
-        for n in name:
-            parts += n.split('/')
+        parts = name.split('/')
         
         dir = self.child('/'.join(parts[:-1]))
 
