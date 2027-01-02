@@ -1,14 +1,14 @@
 # Copyright (c) 2026 Phil Hunt
 
 __all__ = [
-    "Module",
+    "ExtRunner",
     "Repo",
     "InvalidRepoError",
     "Service",
     "ServiceDisabledError",
 ]
 
-from .Module import Module
+from .ExtRunner import ExtRunner
 
 from .Repo import Repo, InvalidRepoError
 

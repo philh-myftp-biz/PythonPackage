@@ -7,16 +7,16 @@ if TYPE_CHECKING:
     from ..process import SubProcess
 
 __all__ = [
-    "Module",
+    "ExtRunner",
 ]
 
-class Module(Path):
+class ExtRunner(Path):
     """
     Allows for easy interaction with other languages in a directory
 
     EXAMPLE:
     ```
-    m = Module('E:/testmodule')
+    m = ExtRunner('E:/testmodule')
 
     # Runs any script with a path starting with "E:/testmodule/main.###"
     # Handlers for the extensions are automatically interpreted
