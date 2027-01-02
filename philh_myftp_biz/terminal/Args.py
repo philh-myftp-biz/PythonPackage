@@ -29,11 +29,11 @@ class Args(tuple[SupportsJSON]):
 
         return super().__new__(cls, args)
 
-    def Arg(self,
+    def Arg[T](self,
         name: str,
-        default: str = None,
+        default: T = None,
         desc: str = None,
-        handler: Callable[[str], Any] = lambda x: x
+        handler: Callable[[str], T] = lambda x: x,
     ) -> None:
         
         self._handlers[name] = handler
