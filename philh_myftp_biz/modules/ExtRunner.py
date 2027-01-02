@@ -30,7 +30,7 @@ class ExtRunner(Path):
 
     def _run(self,
         func: 'SubProcess',
-        args: tuple[str]
+        args: tuple[str, ...],
     ) -> 'SubProcess':
 
         file: Path = self[args[0]]

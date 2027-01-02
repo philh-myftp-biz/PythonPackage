@@ -3,6 +3,7 @@
 from requests.adapters import HTTPAdapter as _HTTPAdapter
 from requests_cache import CachedSession as _CachedSession
 from urllib3.util import Retry as _Retry
+from typing import Optional
 
 __all__ = [
     "RetryStrat",
@@ -13,7 +14,7 @@ __all__ = [
 class RetryStrat(_Retry):
 
     def __init__(self,
-        total: int = 0,
+        total: Optional[int] = 0,
         backoff_factor: int = 1,
         status_forcelist = range(400, 600),
         allowed_methods = ["GET", "POST"],
@@ -29,7 +30,7 @@ class RetryStrat(_Retry):
 class Adapter(_HTTPAdapter):
 
     def __init__(self,
-        retry_strategy: RetryStrat = None
+        retry_strategy: Optional[RetryStrat] = None
     ): super().__init__(
         max_retries = retry_strategy
     )

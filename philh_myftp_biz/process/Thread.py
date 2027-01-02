@@ -89,7 +89,7 @@ class Watcher[T](Thread):
 
     def __init__(self,
         checker: Callable[[], T],
-        handler: Callable[[T], None],
+        handler: Callable[[T], None] | Callable[[], None],
         interval: float = .3
     ) -> None:
         

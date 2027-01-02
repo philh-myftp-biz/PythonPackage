@@ -96,10 +96,10 @@ def write(
     flush: bool = True
 ) -> None:
     """Write text to the sys.stdout or sys.stderr buffer"""
-    from io import StringIO
+    from _io import TextIOWrapper
     import sys
     
-    _stream: StringIO = getattr(sys, 'std'+stream)
+    _stream: TextIOWrapper = getattr(sys, 'std'+stream)
     
     _stream.write(text)
 

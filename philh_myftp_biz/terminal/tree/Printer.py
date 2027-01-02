@@ -1,6 +1,7 @@
 # Copyright (c) 2026 Phil Hunt
 
 from ...functools.force_types import force_in_types
+from ...functools import SupportsStr
 from ...db import Color
 
 __all__ = [
@@ -25,7 +26,7 @@ def Error(
 
 def xitem(
     x:int,
-    val:str,
+    val: SupportsStr,
     tag: str = None,
     color: Color = Color.DEFAULT,
 ) -> None:

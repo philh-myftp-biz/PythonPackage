@@ -117,8 +117,8 @@ class Process(_Process):
                 limit_percentage = percent
             )
 
-    def __eq__(self, other:'Process'):
-        return self.__getstate__() == other.__getstate__()
+    def __eq__(self, other:'_Process'):
+        return self.__getstate__() == Process.__getstate__(other)
 
     def __getstate__(self):
         return {

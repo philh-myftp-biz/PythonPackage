@@ -19,7 +19,7 @@ class Tree:
         """Display help message"""
 
         x: list = [0, 1]
-        name: tuple[str] = ()
+        name: tuple[str, ...] = ()
 
         # ('help', args[0])
         if len(args) > 0:

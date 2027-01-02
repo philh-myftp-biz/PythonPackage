@@ -105,17 +105,17 @@ class Torrent:
     #===================================================
 
     @cached_property
-    @fallback((TorrentNotFoundError), "")
+    @fallback((TorrentNotFoundError,), "")
     def name(self) -> str:
         return self.raw.name.strip('\n')
 
     @cached_property
-    @fallback((TorrentNotFoundError), -1)
+    @fallback((TorrentNotFoundError,), -1)
     def seeders(self) -> int:
         return self.raw.num_complete
     
     @cached_property
-    @fallback((TorrentNotFoundError), -1)
+    @fallback((TorrentNotFoundError,), -1)
     def leechers(self) -> int:
         return self.raw.num_incomplete
 

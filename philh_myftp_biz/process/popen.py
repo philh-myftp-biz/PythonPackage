@@ -59,7 +59,7 @@ class Popen2(Popen):
             )
             self._print_t.start()
 
-    def _config_io(self, mode:int, io:IO):
+    def _config_io(self, mode:int, io:IO|None):
         if mode == PIPE:
             set_blocking(io.fileno(), False)
             return UnconsumingIO(io)
