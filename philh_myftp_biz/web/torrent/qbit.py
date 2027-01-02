@@ -4,14 +4,24 @@ from typing import TYPE_CHECKING, Generator
 from ...array import SortFunc, FilterFunc
 from qbittorrentapi.client import Client
 from ...functools import singleton
+from ..session import RetryStrat
 from logger2 import Log
 
 if TYPE_CHECKING:
     from .torrent import Torrent
 
 __all__ = [
+    "INFINITE_RETRY",
     "qBitTorrent"
 ]
+
+INFINITE_RETRY = RetryStrat(
+    total = None,
+    connect = None,
+    read = None,
+    status = None,
+    status_forcelist = None
+)
 
 @singleton
 class qBitTorrent(Client):
@@ -25,22 +35,13 @@ class qBitTorrent(Client):
         timeout: int = 3600 # 1 hour
     ) -> None:
         from qbittorrentapi.exceptions import LoginFailed, Forbidden403Error, APIConnectionError
-        from ..session import RetryStrat
         from ...time import Timeout
         from random import randint
-
-        infretry = RetryStrat(
-            total = None,
-            connect = None,
-            read = None,
-            status = None,
-            status_forcelist = None
-        )
 
         super().__init__(
             host, port, username, password,
             VERIFY_WEBUI_CERTIFICATE = False,
-            HTTPADAPTER_ARGS = {'max_retries': infretry}
+            HTTPADAPTER_ARGS = {'max_retries': INFINITE_RETRY}
         )
 
         self._timeout = lambda: Timeout(timeout)
