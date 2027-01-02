@@ -7,14 +7,18 @@
 #include <algorithm>
 #include <cctype>
 
+#include "stru.h"
 #include "remap.h"
 
 // Helper function to lowercase a string
-str to_lower(str s) {
-    std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c) {
-        return std::tolower(c);
-    });
-    return s;
+void to_lower(
+    str& s,
+    vector<str>& values
+) {
+    s = stru::lower(s);
+    for (auto& v : values) {
+        v = stru::lower(v);
+    }
 }
 
 // Check if string contains ANY of the values
@@ -23,17 +27,11 @@ bool any(
     vector<str> values, 
     bool case_sensitive = false
 ) {
-    if (!case_sensitive) {
-        s = to_lower(s);
-        for (auto& v : values) {
-            v = to_lower(v);
-        }
-    }
-
-    for (const auto& v : values) {
-        if (s.find(v) != str::npos) {
+    if (!case_sensitive)
+        to_lower(s, values);
+    for (const auto& v : values) {            
+        if (stru::has_str(s, v))
             return true;
-        }
     }
     return false;
 }
@@ -44,17 +42,11 @@ bool all(
     vector<str> values, 
     bool case_sensitive = false
 ) {
-    if (!case_sensitive) {
-        s = to_lower(s);
-        for (auto& v : values) {
-            v = to_lower(v);
-        }
-    }
-
+    if (!case_sensitive)
+        to_lower(s, values);
     for (const auto& v : values) {
-        if (s.find(v) == str::npos) {
+        if (!stru::has_str(s, v))
             return false;
-        }
     }
     return true;
 }
