@@ -1,8 +1,6 @@
 # Copyright (c) 2026 Phil Hunt
 
-from functools import cached_property
 from typing import TYPE_CHECKING
-from ..pc.hardware import Device
 from ..pc import Path
 
 if TYPE_CHECKING:
@@ -12,15 +10,9 @@ __all__ = [
     "Module",
 ]
 
-class Module(Path, Device):
+class Module(Path):
     """
     Allows for easy interaction with other languages in a directory
-
-    Make sure to add a file labed 'Module.yaml' in the directory
-    'Module.yaml' needs to be configured with the following syntax:
-    \"""
-        packages: []
-    \"""
 
     EXAMPLE:
     ```
@@ -35,38 +27,6 @@ class Module(Path, Device):
     
     ```
     """
-
-    def __init__(self,
-        module: 'str | Path'
-    ) -> None:
-        from ..file import YAML
-
-        Path.__init__(self, module)
-        Device.__init__(self)
-
-        #====================================================
-        # LOAD CONFIGURATION
-
-        configFile = self.child('/module.yaml')
-
-        if configFile.exists:
-
-            config: dict = YAML(configFile).read()
-
-            self.packages: list[str] = config['packages']
-
-        else:
-            self.packages = []
-
-        #====================================================
-
-    @cached_property
-    def Name(self) -> str:
-        return self.path
-    
-    @property
-    def Connected(self) -> bool:
-        return self.exists
 
     def _run(self,
         func: 'SubProcess',
@@ -143,39 +103,4 @@ class Module(Path, Device):
                 return p
 
         raise FileNotFoundError(dir.path + parts[-1] + '.*')
-
-    def install(self,
-        show: bool = True
-    ) -> None:
-        """Automatically install all dependencies"""
-        from subprocess import run, PIPE as std
-        from sys import executable
-        from shlex import split
-
-        if show: std = None
-
-        self.repo and self.repo.update_submodules(force=True)
-
-        # Upgrade all python packages
-        for pkg in self.packages:
-            run(
-                args = [
-                    executable, '-m', 'pip',
-                    'install', *split(pkg),
-                    '--user',
-                    '--no-warn-script-location', 
-                    '--upgrade'
-                ],
-                stdout = std,
-                stderr = std
-            )
-
-    @cached_property
-    def repo(self):
-        from .Repo import Repo, InvalidRepoError
-
-        try:
-            return Repo(self)
-        except InvalidRepoError:
-            pass
 
